@@ -9,6 +9,8 @@ pub fn render_page(
     body_html: &str,
 ) -> String {
     let home_class = if active_nav == "home" { " is-active" } else { "" };
+    let api_base = std::env::var("API_BASE_URL").unwrap_or_default();
+    let api_base = api_base.trim().trim_end_matches('/');
 
     format!(
         r##"<!DOCTYPE html>
@@ -18,6 +20,7 @@ pub fn render_page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
+  <meta name="api-base" content="{api_base}">
   <meta name="theme-color" content="#0B1B34">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='4' fill='%230B1B34'/%3E%3Crect x='5' y='6' width='5' height='12' fill='%23FFFFFF'/%3E%3Crect x='12' y='6' width='7' height='5' fill='%231D4ED8'/%3E%3Crect x='12' y='13' width='7' height='5' fill='%23FFFFFF' opacity='0.45'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -215,6 +218,7 @@ pub fn render_page(
 "##,
         title = escape(title),
         description = escape(description),
+        api_base = escape(api_base),
         studio_name = escape(studio.name),
         studio_name_upper = escape(&studio.name.to_uppercase()),
         contact_email = escape(studio.contact_email),

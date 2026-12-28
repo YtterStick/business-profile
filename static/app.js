@@ -388,7 +388,11 @@
         submitBtn.textContent = 'Sending...';
       }
 
-      fetch('/api/inquiries', {
+      var apiMeta = document.querySelector('meta[name="api-base"]');
+      var apiBase = apiMeta ? (apiMeta.getAttribute('content') || '').trim().replace(/\/+$/, '') : '';
+      var inquiryUrl = (apiBase ? apiBase : '') + '/api/inquiries';
+
+      fetch(inquiryUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

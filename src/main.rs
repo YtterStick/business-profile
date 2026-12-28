@@ -2,7 +2,7 @@ mod portfolio;
 mod views;
 
 use axum::{
-    http::{header, StatusCode},
+    http::{header, HeaderMap, HeaderValue, StatusCode},
     response::{Html, IntoResponse, Response},
     routing::{get, post},
     Json, Router,
@@ -28,13 +28,66 @@ pub fn app() -> Router {
         .route("/", get(home_handler))
         .route("/work/tactiq", get(tactiq_handler))
         .route("/work/evalo", get(evalo_handler))
-        .route("/api/portfolio", get(api_portfolio_handler))
-        .route("/api/inquiries", post(inquiry_handler))
-        .route("/health", get(health_handler))
+        .route(
+            "/api/portfolio",
+            get(api_portfolio_handler).options(cors_preflight_handler),
+        )
+        .route(
+            "/api/inquiries",
+            post(inquiry_handler).options(cors_preflight_handler),
+        )
+        .route(
+            "/health",
+            get(health_handler).options(cors_preflight_handler),
+        )
         .route("/favicon.ico", get(favicon_handler))
         .route("/assets/styles.css", get(styles_handler))
         .route("/assets/app.js", get(script_handler))
         .fallback(not_found_handler)
+}
+
+fn cors_origin_for(request_origin: Option<&str>) -> Option<String> {
+    let allowed = env::var("ALLOWED_ORIGINS").unwrap_or_else(|_| "*".to_string());
+    let trimmed = allowed.trim();
+    if trimmed.is_empty() || trimmed == "*" {
+        return Some("*".to_string());
+    }
+    let req = request_origin?.trim();
+    trimmed
+        .split(',')
+        .map(|s| s.trim().trim_end_matches('/'))
+        .find(|candidate| !candidate.is_empty() && *candidate == req.trim_end_matches('/'))
+        .map(|s| s.to_string())
+}
+
+fn with_cors(mut resp: Response, request_origin: Option<&str>) -> Response {
+    if let Some(origin) = cors_origin_for(request_origin) {
+        let headers = resp.headers_mut();
+        if let Ok(val) = HeaderValue::from_str(&origin) {
+            headers.insert(header::ACCESS_CONTROL_ALLOW_ORIGIN, val);
+        }
+        headers.insert(
+            header::ACCESS_CONTROL_ALLOW_METHODS,
+            HeaderValue::from_static("GET, POST, OPTIONS"),
+        );
+        headers.insert(
+            header::ACCESS_CONTROL_ALLOW_HEADERS,
+            HeaderValue::from_static("Content-Type"),
+        );
+        headers.insert(
+            header::ACCESS_CONTROL_MAX_AGE,
+            HeaderValue::from_static("86400"),
+        );
+        headers.insert(header::VARY, HeaderValue::from_static("Origin"));
+    }
+    resp
+}
+
+async fn cors_preflight_handler(req_headers: HeaderMap) -> Response {
+    let origin = req_headers
+        .get(header::ORIGIN)
+        .and_then(|v| v.to_str().ok());
+    with_cors(StatusCode::NO_CONTENT.into_response(), origin)
 }
 
 async fn home_handler() -> Html<String> {
@@ -63,36 +116,51 @@ fn render_case_study_route(slug: &str) -> Response {
     Html(views::case_study::render_case_study(&studio, product, sibling)).into_response()
 }
 
-async fn api_portfolio_handler() -> Json<portfolio::StudioProfile> {
-    Json(load_portfolio())
+async fn api_portfolio_handler(req_headers: HeaderMap) -> Response {
+    let origin = req_headers
+        .get(header::ORIGIN)
+        .and_then(|v| v.to_str().ok());
+    with_cors(Json(load_portfolio()).into_response(), origin)
 }
 
-async fn inquiry_handler(Json(payload): Json<InquiryRequest>) -> Response {
+async fn inquiry_handler(
+    req_headers: HeaderMap,
+    Json(payload): Json<InquiryRequest>,
+) -> Response {
+    let origin = req_headers
+        .get(header::ORIGIN)
+        .and_then(|v| v.to_str().ok());
     let name = payload.name.trim();
     let email = payload.email.trim();
     let track = payload.track.trim();
     let message = payload.message.trim();
 
     if name.is_empty() || email.is_empty() || message.is_empty() {
-        return (
-            StatusCode::BAD_REQUEST,
-            Json(serde_json::json!({
-                "status": "error",
-                "error": "Name, work email, and project brief are required."
-            })),
-        )
-            .into_response();
+        return with_cors(
+            (
+                StatusCode::BAD_REQUEST,
+                Json(serde_json::json!({
+                    "status": "error",
+                    "error": "Name, work email, and project brief are required."
+                })),
+            )
+                .into_response(),
+            origin,
+        );
     }
 
     if !email.contains('@') || !email.contains('.') {
-        return (
-            StatusCode::BAD_REQUEST,
-            Json(serde_json::json!({
-                "status": "error",
-                "error": "Please enter a valid work email address."
-            })),
-        )
-            .into_response();
+        return with_cors(
+            (
+                StatusCode::BAD_REQUEST,
+                Json(serde_json::json!({
+                    "status": "error",
+                    "error": "Please enter a valid work email address."
+                })),
+            )
+                .into_response(),
+            origin,
+        );
     }
 
     println!(
@@ -103,23 +171,33 @@ async fn inquiry_handler(Json(payload): Json<InquiryRequest>) -> Response {
         message.len()
     );
 
-    (
-        StatusCode::CREATED,
-        Json(serde_json::json!({
-            "status": "received",
-            "track": if track.is_empty() { "Custom Multi-Tenant SaaS" } else { track },
-        })),
+    with_cors(
+        (
+            StatusCode::CREATED,
+            Json(serde_json::json!({
+                "status": "received",
+                "track": if track.is_empty() { "Custom Multi-Tenant SaaS" } else { track },
+            })),
+        )
+            .into_response(),
+        origin,
     )
-        .into_response()
 }
 
-async fn health_handler() -> Json<serde_json::Value> {
+async fn health_handler(req_headers: HeaderMap) -> Response {
+    let origin = req_headers
+        .get(header::ORIGIN)
+        .and_then(|v| v.to_str().ok());
     let studio = load_portfolio();
-    Json(serde_json::json!({
-        "status": "ok",
-        "service": "business-profile",
-        "products": studio.products.len(),
-    }))
+    with_cors(
+        Json(serde_json::json!({
+            "status": "ok",
+            "service": "business-profile",
+            "products": studio.products.len(),
+        }))
+        .into_response(),
+        origin,
+    )
 }
 
 async fn favicon_handler() -> Response {
@@ -179,8 +257,21 @@ pub fn export_static(out_dir: &Path) -> std::io::Result<()> {
         out_dir.join("work/evalo/index.html"),
         views::case_study::render_case_study(&studio, evalo, tactiq),
     )?;
+    fs::write(
+        out_dir.join("404.html"),
+        views::layout::render_not_found(&studio),
+    )?;
+    fs::write(out_dir.join("favicon.ico"), FAVICON_SVG)?;
     fs::write(out_dir.join("assets/styles.css"), STYLES_CSS)?;
     fs::write(out_dir.join("assets/app.js"), APP_JS)?;
+    fs::write(
+        out_dir.join("_redirects"),
+        "/api/portfolio /api/portfolio.json 200\n",
+    )?;
+    fs::write(
+        out_dir.join("_headers"),
+        "/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n",
+    )?;
 
     let json = serde_json::to_string_pretty(&studio)
         .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))?;
@@ -301,12 +392,43 @@ mod tests {
             .method("POST")
             .uri("/api/inquiries")
             .header(header::CONTENT_TYPE, "application/json")
+            .header(header::ORIGIN, "https://business-profile.pages.dev")
             .body(Body::from(
                 r#"{"name":"Alex Cruz","email":"alex@firm.ph","track":"White-Label Portal","message":"Need multi-tenant campus portal."}"#,
             ))
             .unwrap();
         let resp = app().oneshot(valid).await.unwrap();
         assert_eq!(resp.status(), StatusCode::CREATED);
+        assert!(resp
+            .headers()
+            .contains_key(header::ACCESS_CONTROL_ALLOW_ORIGIN));
+
+        let preflight = Request::builder()
+            .method("OPTIONS")
+            .uri("/api/inquiries")
+            .header(header::ORIGIN, "https://business-profile.pages.dev")
+            .body(Body::empty())
+            .unwrap();
+        let pf_resp = app().oneshot(preflight).await.unwrap();
+        assert_eq!(pf_resp.status(), StatusCode::NO_CONTENT);
+        assert!(pf_resp
+            .headers()
+            .contains_key(header::ACCESS_CONTROL_ALLOW_ORIGIN));
+        assert!(pf_resp
+            .headers()
+            .contains_key(header::ACCESS_CONTROL_ALLOW_METHODS));
+
+        let portfolio_req = Request::builder()
+            .method("GET")
+            .uri("/api/portfolio")
+            .header(header::ORIGIN, "https://business-profile.pages.dev")
+            .body(Body::empty())
+            .unwrap();
+        let port_resp = app().oneshot(portfolio_req).await.unwrap();
+        assert_eq!(port_resp.status(), StatusCode::OK);
+        assert!(port_resp
+            .headers()
+            .contains_key(header::ACCESS_CONTROL_ALLOW_ORIGIN));
 
         let invalid = Request::builder()
             .method("POST")
@@ -384,9 +506,13 @@ mod tests {
             "index.html",
             "work/tactiq/index.html",
             "work/evalo/index.html",
+            "404.html",
+            "favicon.ico",
             "assets/styles.css",
             "assets/app.js",
             "api/portfolio.json",
+            "_redirects",
+            "_headers",
         ] {
             let path = tmp_dir.join(rel);
             assert!(path.exists(), "missing exported file: {rel}");
