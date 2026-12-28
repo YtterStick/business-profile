@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evalo Case Study — Our Software Studio</title>
+  <meta name="description" content="A multi-tenant, white-label classroom assessment and student review portal unifying under-2-second paper OMR bubble-sheet scanning, fullscreen proctored online exam lobbies, server-verified answer keys, Study Studio flashcards, and A–Z Excel gradebooks.">
+  <meta name="api-base" content="https://business-profile-api.onrender.com">
+  <meta name="theme-color" content="#0B1B34">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='4' fill='%230B1B34'/%3E%3Crect x='5' y='6' width='5' height='12' fill='%23FFFFFF'/%3E%3Crect x='12' y='6' width='7' height='5' fill='%231D4ED8'/%3E%3Crect x='12' y='13' width='7' height='5' fill='%23FFFFFF' opacity='0.45'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('studio-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('js-motion');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Our Software Studio — Home">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="4" fill="var(--navy)"/>
+          <rect x="5" y="6" width="5" height="12" fill="#FFFFFF"/>
+          <rect x="12" y="6" width="7" height="5" fill="#3B82F6"/>
+          <rect x="12" y="13" width="7" height="5" fill="#FFFFFF" opacity="0.45"/>
+        </svg>
+        <span class="brand-name">Our Software Studio</span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="/#products">Work</a>
+        <a href="/#capabilities">Capabilities</a>
+        <a href="/#engagement">Approach</a>
+        <button class="btn btn-cobalt nav-mobile-cta" type="button" data-open-drawer>Start a Conversation</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span class="theme-toggle-label" data-theme-label>Dark</span>
+        </button>
+
+        <button class="btn btn-cobalt header-cta" type="button" data-open-drawer>Start a Conversation</button>
+
+        <button class="nav-toggle" type="button" data-nav-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+  </header>
+
+  <main id="main">
+
+    <section class="case-hero--navy">
+      <div class="container">
+        <nav class="breadcrumb mono" aria-label="Breadcrumb">
+          <a href="/">← Portfolio</a>
+          <span aria-hidden="true">/</span>
+          <span>Case Study 02</span>
+          <span aria-hidden="true">/</span>
+          <span>Evalo</span>
+        </nav>
+
+        <div class="case-hero-grid">
+          <div>
+            <div class="case-status-line">
+              <span class="hero-eyebrow mono">White-Label Assessment SaaS · EdTech</span>
+              <span class="hs-live"><span class="hs-dot" aria-hidden="true"></span>LIVE IN PRODUCTION</span>
+            </div>
+            <h1>Evalo</h1>
+            <p class="case-tagline">Evaluation · Verification · Assessment · Learning · Oversight</p>
+            <p class="hero-lead">A multi-tenant, white-label classroom assessment and student review portal unifying under-2-second paper OMR bubble-sheet scanning, fullscreen proctored online exam lobbies, server-verified answer keys, Study Studio flashcards, and A–Z Excel gradebooks.</p>
+            <div class="btn-row hero-actions">
+              <a class="btn btn-cobalt" href="https://evalo-ph.pages.dev/platform" target="_blank" rel="noopener noreferrer">Open Live Platform <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-navy-outline" href="https://evalo-ph.pages.dev/platform#demo" target="_blank" rel="noopener noreferrer">Try Interactive Demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <aside class="case-meta-card">
+            <p class="mono case-meta-lbl">DEPLOYMENT PROFILE</p>
+            <p class="case-deploy-line">Cloudflare Pages · Next.js App Router (Turbopack) · Tailwind CSS v4</p>
+            <ul class="navy-chip-list"><li class="navy-chip">Next.js App Router (Turbopack)</li><li class="navy-chip">Tailwind CSS v4</li><li class="navy-chip">Framer Motion</li><li class="navy-chip">Cloudflare Pages</li></ul>
+            <p class="mono case-meta-lbl case-verify-label">LIVE VERIFICATION</p>
+            <p class="case-verify-text">Public platform showcase, all 3 interactive demos, light/dark modes, /login, and /register were verified live with 0 console errors and 0 failed network requests.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="container brief-grid">
+        <article class="brief-panel" data-reveal="card">
+          <p class="eyebrow">01 · THE OPERATIONAL BOTTLENECK</p>
+          <h2>Frequent quizzes create grading burnout and exam integrity risk.</h2>
+          <div class="prose"><p>Schools and instructors running regular activities, long quizzes, and midterms spend hours manually checking paper bubble sheets and sorting spreadsheets alphabetically before submitting grades.</p><p>Moving exams online solves paper checking only to introduce tab-switching, latecomer disruption, multi-tab sessions, and opaque post-exam score disputes.</p></div>
+          <p class="mono mini-label brief-sub-label">TARGET OPERATORS &amp; BUYERS</p>
+          <ul class="plain-list"><li>Administrators, Deans, Principals &amp; School Heads (white-label tenant &amp; ID governance)</li><li>Faculty &amp; Instructors (rapid OMR grading, live proctoring, A–Z gradebook exports)</li><li>Students (SSO/ID access, transparent answer-key review, Study Circle flashcards)</li></ul>
+        </article>
+
+        <article class="brief-panel brief-panel--accent" data-reveal="card" data-reveal-delay="90">
+          <p class="eyebrow">02 · THE ENGINEERED SYSTEM</p>
+          <h2>Hybrid paper-and-online assessment under each school&#x27;s own brand.</h2>
+          <div class="prose"><p>Evalo gives every school a white-label portal (/p/[slug] or custom subdomain) with its own logo, portal name, and 11-digit ID prefix.</p><p>Instructors grade printed sheets via camera or batch photo OMR in under 2 seconds with 1-click overrides, run locked fullscreen online exams with focus-exit strike telemetry, and export alphabetically sorted .xlsx gradebooks in one click.</p></div>
+          <p class="mono mini-label brief-sub-label">ARCHITECTURE HIGHLIGHTS</p>
+          <ul class="plain-list"><li>Multi-tenant white-label school routing (/p/[slug] and custom subdomains) with branded portal configuration.</li><li>Perspective-deskewing OMR scanner reads shaded bubbles from live cameras or uploaded batch photos in &lt; 2.0s per sheet.</li><li>Dynamic choice scrambling randomizes A–D per student while keeping server-side grading strictly authoritative.</li><li>Single-session tab conflict protection prevents duplicate concurrent student exam sessions.</li><li>Three no-login interactive UI sandboxes embedded directly at /platform#demo (Exam Runner, Builder, Proctor Monitor).</li><li>Study Studio converts lecture PDFs into interactive flip-ready 3D flashcards shareable across Study Circles.</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--alabaster">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">END-TO-END FLOW</p>
+          <h2>How Evalo runs in practice.</h2>
+        </div>
+        <div class="wf-grid">
+          
+            <article class="wf-card" data-reveal="card" data-reveal-delay="0">
+              <div class="wf-top">
+                <span class="mono wf-num">01</span>
+                <span class="mono wf-stage">TENANT SETUP</span>
+              </div>
+              <h3>Provision a white-label school portal</h3>
+              <p>Deans or school heads register a branded portal (/p/[slug] or subdomain), upload logos, configure 11-digit ID prefixes, and import student directories via CSV.</p>
+            </article>
+            <article class="wf-card" data-reveal="card" data-reveal-delay="80">
+              <div class="wf-top">
+                <span class="mono wf-num">02</span>
+                <span class="mono wf-stage">ASSESSMENT</span>
+              </div>
+              <h3>Run paper OMR or proctored online exams</h3>
+              <p>Faculty scan bubble sheets in under 2 seconds with 1-click overrides, or launch timed, scrambled online exam lobbies locked against latecomers and tab-switching.</p>
+            </article>
+            <article class="wf-card" data-reveal="card" data-reveal-delay="160">
+              <div class="wf-top">
+                <span class="mono wf-num">03</span>
+                <span class="mono wf-stage">VERIFICATION</span>
+              </div>
+              <h3>Publish server-verified review keys</h3>
+              <p>Students see read-only server-verified scores alongside both answered and blank items paired with official answer keys and optional reviewer hints.</p>
+            </article>
+            <article class="wf-card" data-reveal="card" data-reveal-delay="240">
+              <div class="wf-top">
+                <span class="mono wf-num">04</span>
+                <span class="mono wf-stage">EXPORT &amp; STUDY</span>
+              </div>
+              <h3>Export A–Z Excel &amp; build flashcards</h3>
+              <p>Instructors download alphabetically sorted .xlsx gradebooks with IDs, attendance, percentages, and remarks while students convert handouts into shared 3D flashcard decks.</p>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">SUBSYSTEMS</p>
+          <h2>Core modules and business impact.</h2>
+        </div>
+        <div class="module-grid">
+          
+            <article class="module-card" data-reveal="card" data-reveal-delay="0">
+              <p class="mono module-code">OPTICS · &lt;2S</p>
+              <h3>OMR Bubble Scanner</h3>
+              <p class="module-summary">Perspective deskewing reads shaded bubble marks from live cameras or batch uploads with one-click manual overrides.</p>
+              <p class="module-effect"><strong>Outcome:</strong> Turns hours of manual quiz checking into minutes.</p>
+            </article>
+            <article class="module-card" data-reveal="card" data-reveal-delay="90">
+              <p class="mono module-code">GUARD · ARMED</p>
+              <h3>Proctored Exam Lobbies</h3>
+              <p class="module-summary">Real-time attendance splits, latecomer lobby locking, pause/end controls, and automatic focus-exit strike telemetry.</p>
+              <p class="module-effect"><strong>Outcome:</strong> Protects assessment integrity across remote and lab exams.</p>
+            </article>
+            <article class="module-card" data-reveal="card" data-reveal-delay="180">
+              <p class="mono module-code">REVIEW · OPEN</p>
+              <h3>Missed-Item Answer Keys</h3>
+              <p class="module-summary">Side-by-side post-exam transparency showing answered and unanswered items next to the teacher&#x27;s official key.</p>
+              <p class="module-effect"><strong>Outcome:</strong> Reduces grade disputes and accelerates feedback loops.</p>
+            </article>
+            <article class="module-card" data-reveal="card" data-reveal-delay="0">
+              <p class="mono module-code">STUDIO · ACTIVE</p>
+              <h3>Study Studio &amp; 3D Flashcards</h3>
+              <p class="module-summary">Transforms lecture PDFs into interactive flip cards and multi-select Study Circle reviewer broadcasts.</p>
+              <p class="module-effect"><strong>Outcome:</strong> Extends platform value beyond exam day into daily review.</p>
+            </article>
+            <article class="module-card" data-reveal="card" data-reveal-delay="90">
+              <p class="mono module-code">EXPORT · READY</p>
+              <h3>Sorted Excel Gradebooks</h3>
+              <p class="module-summary">One-click A–Z surname-sorted .xlsx workbooks containing Student IDs, attendance, scores, percentages, and remarks.</p>
+              <p class="module-effect"><strong>Outcome:</strong> Eliminates repetitive gradebook formatting before deadlines.</p>
+            </article>
+            <article class="module-card" data-reveal="card" data-reveal-delay="180">
+              <p class="mono module-code">SSO · VERIFIED</p>
+              <h3>Google OAuth &amp; 11-Digit ID Login</h3>
+              <p class="module-summary">Tenant-isolated authentication with single-session tab conflict protection and institutional role enforcement.</p>
+              <p class="module-effect"><strong>Outcome:</strong> Keeps school directories clean and prevents multi-tab abuse.</p>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alabaster">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">ACCESS GOVERNANCE</p>
+          <h2>Roles, permissions, and tenant boundaries.</h2>
+        </div>
+        <div class="table-wrap" data-reveal="card">
+          <table class="roles-table">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Scope</th>
+                <th>Responsibilities &amp; Access Boundaries</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+            <tr>
+              <td class="td-role">Deans, Principals &amp; Admins</td>
+              <td class="td-scope mono">White-label governance</td>
+              <td>Manages custom portal URLs (/p/[slug]), branding, ID prefixes, CSV directory imports, 11-digit Student ID rules, and campus roles.</td>
+            </tr>
+            <tr>
+              <td class="td-role">Faculty / Instructors</td>
+              <td class="td-scope mono">Classroom productivity</td>
+              <td>Builds rosters via directory search or join codes, scans OMR sheets with overrides, locks/proctors lobbies, and exports A–Z .xlsx gradebooks.</td>
+            </tr>
+            <tr>
+              <td class="td-role">Students</td>
+              <td class="td-scope mono">Transparent learning</td>
+              <td>Signs in with Google OAuth or 11-digit School ID, completes distraction-free exams, reviews missed-item keys, and shares Study Circle flashcards.</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="profile-cols">
+          <div class="profile-col" data-reveal="card">
+            <p class="mono mini-label">SECURITY &amp; RELIABILITY</p>
+            <ul class="plain-list"><li>HTTP headers verified on deployment: permissions-policy: camera=(self), x-frame-options: DENY, x-content-type-options: nosniff.</li><li>Tenant-isolated Google OAuth 2.0 and 11-digit School ID authentication with single-session enforcement.</li><li>Proctor telemetry tracks focus-exit (alt-tab) strikes, supports latecomer lobby locking, pause/end controls, and retake authorization.</li></ul>
+          </div>
+          <div class="profile-col" data-reveal="card" data-reveal-delay="90">
+            <p class="mono mini-label">REGIONAL &amp; OPERATIONAL FIT</p>
+            <ul class="plain-list"><li>Built around Philippine higher-ed and secondary school workflows: activities, long quizzes, pre-finals, midterms, and reviewers.</li><li>Configurable 11-digit Student ID format (e.g., 01000123456) and CSV roster imports.</li><li>One-click A–Z surname-sorted .xlsx class gradebooks matching institutional submission habits.</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white sibling-band">
+      <div class="container sibling-card" data-reveal="card">
+        <div>
+          <p class="eyebrow">NEXT CASE STUDY</p>
+          <h2>Tactiq</h2>
+          <p class="section-lead">Business Operating System · B2B SaaS — A unified multi-tenant operating system combining CRM, Finance &amp; Billing, and Project Delivery on a single shared data model—eliminating spreadsheet hand-offs between sales, delivery, and accounting.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-cobalt" href="/work/tactiq">Read Tactiq Case Study <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="https://tactiq-web.onrender.com/" target="_blank" rel="noopener noreferrer">Open Live <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="4" fill="var(--navy)"/>
+            <rect x="5" y="6" width="5" height="12" fill="#FFFFFF"/>
+            <rect x="12" y="6" width="7" height="5" fill="#3B82F6"/>
+            <rect x="12" y="13" width="7" height="5" fill="#FFFFFF" opacity="0.45"/>
+          </svg>
+          <span>Our Software Studio</span>
+        </div>
+        <p class="footer-copy">Product-led portfolio served natively by Rust &amp; Axum. Every product claim links directly to a live public deployment.</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">Portfolio</p>
+        <ul>
+          <li><a href="/#products">Work</a></li>
+          <li><a href="/work/tactiq">Tactiq — Business OS</a></li>
+          <li><a href="/work/evalo">Evalo — Assessment SaaS</a></li>
+          <li><a href="/#capabilities">Capabilities</a></li>
+          <li><a href="/#engagement">Approach</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">Live Deployments</p>
+        <ul>
+          <li><a href="https://tactiq-web.onrender.com/" target="_blank" rel="noopener noreferrer">Tactiq Live App <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://tactiq-web.onrender.com/docs" target="_blank" rel="noopener noreferrer">Tactiq Public Docs <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://evalo-ph.pages.dev/platform" target="_blank" rel="noopener noreferrer">Evalo Live Platform <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://evalo-ph.pages.dev/platform#demo" target="_blank" rel="noopener noreferrer">Evalo Interactive Demo <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span class="mono">© 2026 OUR SOFTWARE STUDIO</span>
+      <span class="mono footer-meta-verify">0 CONSOLE ERRORS · RUST · AXUM · SSR · <a class="footer-meta-link" href="/api/portfolio">/API/PORTFOLIO <span aria-hidden="true">↗</span></a></span>
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="contact-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" hidden>
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-panel" role="document">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow drawer-eyebrow">DIRECT INQUIRY</p>
+          <h2 id="drawer-title">Start a Conversation</h2>
+        </div>
+        <button class="drawer-close" type="button" data-close-drawer aria-label="Close contact drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-email-box">
+          <div>
+            <span class="mono drawer-email-lbl">DIRECT EMAIL</span>
+            <span class="mono drawer-email-addr" data-email-value>inquiries@oursoftwarestudio.dev</span>
+          </div>
+          <button class="btn btn-secondary btn-copy" type="button" data-copy-email="inquiries@oursoftwarestudio.dev">Copy Email</button>
+        </div>
+
+        <form class="drawer-form" id="inquiry-form" novalidate>
+          <fieldset class="drawer-fieldset">
+            <legend class="mono drawer-field-lbl">ENGAGEMENT TRACK</legend>
+            <div class="track-selector">
+              <label class="track-option">
+                <input type="radio" name="track" value="Custom Multi-Tenant SaaS" checked>
+                <span class="track-option-box">
+                  <span class="track-option-title">Custom Multi-Tenant SaaS</span>
+                  <span class="track-option-sub">End-to-end platform architecture &amp; build</span>
+                </span>
+              </label>
+              <label class="track-option">
+                <input type="radio" name="track" value="Internal Operations & ERP">
+                <span class="track-option-box">
+                  <span class="track-option-title">Internal Operations &amp; ERP</span>
+                  <span class="track-option-sub">Consolidate spreadsheets &amp; approvals</span>
+                </span>
+              </label>
+              <label class="track-option">
+                <input type="radio" name="track" value="White-Label Portal">
+                <span class="track-option-box">
+                  <span class="track-option-title">White-Label Portal</span>
+                  <span class="track-option-sub">Branded multi-tenant partner or campus app</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="drawer-field">
+            <label class="mono drawer-field-lbl" for="inquiry-name">NAME</label>
+            <input class="drawer-input" id="inquiry-name" name="name" type="text" autocomplete="name" placeholder="Your name or organization" required>
+          </div>
+
+          <div class="drawer-field">
+            <label class="mono drawer-field-lbl" for="inquiry-email">WORK EMAIL</label>
+            <input class="drawer-input" id="inquiry-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required>
+          </div>
+
+          <div class="drawer-field">
+            <label class="mono drawer-field-lbl" for="inquiry-message">PROJECT BRIEF</label>
+            <textarea class="drawer-input drawer-textarea" id="inquiry-message" name="message" rows="4" placeholder="Briefly describe the workflow, system, or timeline you are planning." required></textarea>
+          </div>
+
+          <div class="drawer-status" data-form-status role="status" aria-live="polite" hidden></div>
+
+          <button class="btn btn-cobalt drawer-submit" type="submit" data-submit-btn>Send Project Brief</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

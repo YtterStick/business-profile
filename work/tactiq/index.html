@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tactiq Case Study — Our Software Studio</title>
+  <meta name="description" content="A unified multi-tenant operating system combining CRM, Finance &amp; Billing, and Project Delivery on a single shared data model—eliminating spreadsheet hand-offs between sales, delivery, and accounting.">
+  <meta name="api-base" content="https://business-profile-api.onrender.com">
+  <meta name="theme-color" content="#0B1B34">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='4' fill='%230B1B34'/%3E%3Crect x='5' y='6' width='5' height='12' fill='%23FFFFFF'/%3E%3Crect x='12' y='6' width='7' height='5' fill='%231D4ED8'/%3E%3Crect x='12' y='13' width='7' height='5' fill='%23FFFFFF' opacity='0.45'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('studio-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('js-motion');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Our Software Studio — Home">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="4" fill="var(--navy)"/>
+          <rect x="5" y="6" width="5" height="12" fill="#FFFFFF"/>
+          <rect x="12" y="6" width="7" height="5" fill="#3B82F6"/>
+          <rect x="12" y="13" width="7" height="5" fill="#FFFFFF" opacity="0.45"/>
+        </svg>
+        <span class="brand-name">Our Software Studio</span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="/#products">Work</a>
+        <a href="/#capabilities">Capabilities</a>
+        <a href="/#engagement">Approach</a>
+        <button class="btn btn-cobalt nav-mobile-cta" type="button" data-open-drawer>Start a Conversation</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span class="theme-toggle-label" data-theme-label>Dark</span>
+        </button>
+
+        <button class="btn btn-cobalt header-cta" type="button" data-open-drawer>Start a Conversation</button>
+
+        <button class="nav-toggle" type="button" data-nav-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+  </header>
+
+  <main id="main">
+
+    <section class="case-hero--navy">
+      <div class="container">
+        <nav class="breadcrumb mono" aria-label="Breadcrumb">
+          <a href="/">← Portfolio</a>
+          <span aria-hidden="true">/</span>
+          <span>Case Study 01</span>
+          <span aria-hidden="true">/</span>
+          <span>Tactiq</span>
+        </nav>
+
+        <div class="case-hero-grid">
+          <div>
+            <div class="case-status-line">
+              <span class="hero-eyebrow mono">Business Operating System · B2B SaaS</span>
+              <span class="hs-live"><span class="hs-dot" aria-hidden="true"></span>LIVE IN PRODUCTION</span>
+            </div>
+            <h1>Tactiq</h1>
+            <p class="case-tagline">Plan it. Track it. Bill it.</p>
+            <p class="hero-lead">A unified multi-tenant operating system combining CRM, Finance &amp; Billing, and Project Delivery on a single shared data model—eliminating spreadsheet hand-offs between sales, delivery, and accounting.</p>
+            <div class="btn-row hero-actions">
+              <a class="btn btn-cobalt" href="https://tactiq-web.onrender.com/" target="_blank" rel="noopener noreferrer">Open Live App <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-navy-outline" href="https://tactiq-web.onrender.com/docs" target="_blank" rel="noopener noreferrer">Read Public Docs <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <aside class="case-meta-card">
+            <p class="mono case-meta-lbl">DEPLOYMENT PROFILE</p>
+            <p class="case-deploy-line">Render · Next.js App Router · Tailwind CSS v4</p>
+            <ul class="navy-chip-list"><li class="navy-chip">Next.js App Router</li><li class="navy-chip">Tailwind CSS v4</li><li class="navy-chip">Radix UI / shadcn/ui</li><li class="navy-chip">Render Hosting</li></ul>
+            <p class="mono case-meta-lbl case-verify-label">LIVE VERIFICATION</p>
+            <p class="case-verify-text">Public landing page, interactive CRM/Finance/Projects preview, all 10 /docs/* guides, and auth flows were inspected live with 0 console errors and 0 failed network requests.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="container brief-grid">
+        <article class="brief-panel" data-reveal="card">
+          <p class="eyebrow">01 · THE OPERATIONAL BOTTLENECK</p>
+          <h2>Disconnected sales, delivery, and billing tools leak margin.</h2>
+          <div class="prose"><p>Agencies, software consultancies, and service firms routinely manage deals in one tool, tasks in another, timesheets in a spreadsheet, and invoices in accounting software.</p><p>Every closed deal requires manual re-keying of client names, budgets, and scopes—introducing stale leadership reporting, unbilled hours, and duplicate records.</p></div>
+          <p class="mono mini-label brief-sub-label">TARGET OPERATORS &amp; BUYERS</p>
+          <ul class="plain-list"><li>Digital &amp; Creative Agencies (proposals, retainers, milestone billing)</li><li>IT &amp; Software Consultancies (sprints, issue tracking, developer timesheets)</li><li>Engineering &amp; Service Firms (multi-phase deliverables, progress billing)</li><li>Growing SMEs &amp; Freelance Teams (replacing fragmented chat/task/invoice tools)</li></ul>
+        </article>
+
+        <article class="brief-panel brief-panel--accent" data-reveal="card" data-reveal-delay="90">
+          <p class="eyebrow">02 · THE ENGINEERED SYSTEM</p>
+          <h2>One shared database from first call to final paid invoice.</h2>
+          <div class="prose"><p>Tactiq unifies CRM, Finance, and Projects inside tenant-isolated workspace namespaces (/&lt;workspace-slug&gt;/crm|finance|projects) so every record shares live context.</p><p>Moving a deal to Closed Won runs idempotent automation keyed by deal-won:&lt;dealId&gt;, spinning up a funded delivery project (from a configurable blueprint) and a linked draft invoice with zero duplicates.</p></div>
+          <p class="mono mini-label brief-sub-label">ARCHITECTURE HIGHLIGHTS</p>
+          <ul class="plain-list"><li>Single shared data model linking Companies, Contacts, Deals, Projects, Timesheets, Expenses, and Invoices.</li><li>Idempotent automation keys (deal-won:&lt;dealId&gt;) prevent duplicate records if a deal is reopened and reclosed.</li><li>Configurable Project Blueprints (e.g., Website build, Monthly retainer) accelerate standardized delivery.</li><li>Global ⌘K / Ctrl+K suite search spanning clients, deals, projects, tasks, and invoices.</li><li>Multiple workspaces per account with dedicated tenant isolation.</li><li>All core CRM, Finance, and Projects modules enabled out of the box—no paywalled module splits.</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--alabaster">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">END-TO-END FLOW</p>
+          <h2>How Tactiq runs in practice.</h2>
+        </div>
+        <div class="wf-grid">
+          
+            <article class="wf-card" data-reveal="card" data-reveal-delay="0">
+              <div class="wf-top">
+                <span class="mono wf-num">01</span>
+                <span class="mono wf-stage">CRM</span>
+              </div>
+              <h3>Close a deal once</h3>
+              <p>Move an opportunity to Closed Won. Deal value, client entity, and account owner are captured once inside the shared schema.</p>
+            </article>
+            <article class="wf-card" data-reveal="card" data-reveal-delay="80">
+              <div class="wf-top">
+                <span class="mono wf-num">02</span>
+                <span class="mono wf-stage">AUTOMATION</span>
+              </div>
+              <h3>Generate project &amp; budget safely</h3>
+              <p>An idempotent trigger (deal-won:&lt;dealId&gt;) spins up the delivery project from a selected blueprint using the deal value as budget—no duplicates on reopen.</p>
+            </article>
+            <article class="wf-card" data-reveal="card" data-reveal-delay="160">
+              <div class="wf-top">
+                <span class="mono wf-num">03</span>
+                <span class="mono wf-stage">PROJECTS</span>
+              </div>
+              <h3>Track milestones, hours &amp; expenses</h3>
+              <p>Teams work phases across Kanban and Gantt, resolve tracked issues, and submit weekly timesheets and rebillable expenses for manager approval.</p>
+            </article>
+            <article class="wf-card" data-reveal="card" data-reveal-delay="240">
+              <div class="wf-top">
+                <span class="mono wf-num">04</span>
+                <span class="mono wf-stage">FINANCE</span>
+              </div>
+              <h3>Review, send &amp; reconcile invoice</h3>
+              <p>The linked draft invoice reflects approved work, tracks full or partial payments in the ledger, and stays back-linked to both project and originating deal.</p>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">SUBSYSTEMS</p>
+          <h2>Core modules and business impact.</h2>
+        </div>
+        <div class="module-grid">
+          
+            <article class="module-card" data-reveal="card" data-reveal-delay="0">
+              <p class="mono module-code">CRM · 01</p>
+              <h3>Deals Pipeline</h3>
+              <p class="module-summary">Drag opportunities across Open, Closed Won, and Closed Lost stages with probability weights and column forecast totals.</p>
+              <p class="module-effect"><strong>Outcome:</strong> Clear revenue visibility without manual forecast sheets.</p>
+            </article>
+            <article class="module-card" data-reveal="card" data-reveal-delay="90">
+              <p class="mono module-code">CRM · 02</p>
+              <h3>Companies &amp; Contacts</h3>
+              <p class="module-summary">Unified directory linking stakeholder records to active deals, delivery projects, and billing history.</p>
+              <p class="module-effect"><strong>Outcome:</strong> Zero lost client context across sales-to-delivery handoff.</p>
+            </article>
+            <article class="module-card" data-reveal="card" data-reveal-delay="180">
+              <p class="mono module-code">FIN · 01</p>
+              <h3>Quotes &amp; Sequential Invoices</h3>
+              <p class="module-summary">Build quotes from a standardized product/service catalog and convert directly into tracked invoices.</p>
+              <p class="module-effect"><strong>Outcome:</strong> Faster billing turnaround and accurate invoice numbering.</p>
+            </article>
+            <article class="module-card" data-reveal="card" data-reveal-delay="0">
+              <p class="mono module-code">FIN · 02</p>
+              <h3>Payments &amp; Rebillable Expenses</h3>
+              <p class="module-summary">Record partial or full client payments automatically and bundle selected project expenses into a single invoice.</p>
+              <p class="module-effect"><strong>Outcome:</strong> Protects margin by capturing pass-through costs before close.</p>
+            </article>
+            <article class="module-card" data-reveal="card" data-reveal-delay="90">
+              <p class="mono module-code">PRJ · 01</p>
+              <h3>Phases, Kanban &amp; Gantt</h3>
+              <p class="module-summary">Plan dependencies, milestones, and deliverables across timeline and board views with separate issue tracking.</p>
+              <p class="module-effect"><strong>Outcome:</strong> Keeps delivery schedules and budget burn aligned.</p>
+            </article>
+            <article class="module-card" data-reveal="card" data-reveal-delay="180">
+              <p class="mono module-code">PRJ · 02</p>
+              <h3>Time Logs, Chat &amp; Audit Trail</h3>
+              <p class="module-summary">Capture billable vs. non-billable hours with weekly approvals, project chat channels, and notification-backed automation logs.</p>
+              <p class="module-effect"><strong>Outcome:</strong> Traceable approvals and accountable team collaboration.</p>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alabaster">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">ACCESS GOVERNANCE</p>
+          <h2>Roles, permissions, and tenant boundaries.</h2>
+        </div>
+        <div class="table-wrap" data-reveal="card">
+          <table class="roles-table">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Scope</th>
+                <th>Responsibilities &amp; Access Boundaries</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+            <tr>
+              <td class="td-role">Administrator</td>
+              <td class="td-scope mono">Full workspace</td>
+              <td>Configures workspace, invites members, manages roles, sets currency/timezone, and views cross-app reporting.</td>
+            </tr>
+            <tr>
+              <td class="td-role">Manager</td>
+              <td class="td-scope mono">Delivery &amp; approvals</td>
+              <td>Plans phases and milestones, assigns tasks, approves timesheets and expenses, and monitors budget burn.</td>
+            </tr>
+            <tr>
+              <td class="td-role">Employee</td>
+              <td class="td-scope mono">Assigned work</td>
+              <td>Executes assigned tasks, logs billable/non-billable hours, participates in project chat, and submits weekly timesheets.</td>
+            </tr>
+            <tr>
+              <td class="td-role">Client</td>
+              <td class="td-scope mono">Client Portal (shared only)</td>
+              <td>Views explicitly shared projects and deliverables without exposing internal margins, chats, or other accounts.</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="profile-cols">
+          <div class="profile-col" data-reveal="card">
+            <p class="mono mini-label">SECURITY &amp; RELIABILITY</p>
+            <ul class="plain-list"><li>Google OAuth and work email + password onboarding.</li><li>Encrypted at rest with daily backups and change audit trails on workflow automations.</li><li>Strict 4-tier RBAC separating internal workspace records from scoped Client Portal visibility.</li></ul>
+          </div>
+          <div class="profile-col" data-reveal="card" data-reveal-delay="90">
+            <p class="mono mini-label">REGIONAL &amp; OPERATIONAL FIT</p>
+            <ul class="plain-list"><li>Default currency PHP (₱) with native USD ($), EUR (€), GBP (£), and SGD (S$) support.</li><li>Asia/Manila (GMT+8) timezone defaults tailored for Philippine and regional teams.</li><li>CSV data import paths from Excel, Trello, or Jira.</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white sibling-band">
+      <div class="container sibling-card" data-reveal="card">
+        <div>
+          <p class="eyebrow">NEXT CASE STUDY</p>
+          <h2>Evalo</h2>
+          <p class="section-lead">White-Label Assessment SaaS · EdTech — A multi-tenant, white-label classroom assessment and student review portal unifying under-2-second paper OMR bubble-sheet scanning, fullscreen proctored online exam lobbies, server-verified answer keys, Study Studio flashcards, and A–Z Excel gradebooks.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-cobalt" href="/work/evalo">Read Evalo Case Study <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="https://evalo-ph.pages.dev/platform" target="_blank" rel="noopener noreferrer">Open Live <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="4" fill="var(--navy)"/>
+            <rect x="5" y="6" width="5" height="12" fill="#FFFFFF"/>
+            <rect x="12" y="6" width="7" height="5" fill="#3B82F6"/>
+            <rect x="12" y="13" width="7" height="5" fill="#FFFFFF" opacity="0.45"/>
+          </svg>
+          <span>Our Software Studio</span>
+        </div>
+        <p class="footer-copy">Product-led portfolio served natively by Rust &amp; Axum. Every product claim links directly to a live public deployment.</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">Portfolio</p>
+        <ul>
+          <li><a href="/#products">Work</a></li>
+          <li><a href="/work/tactiq">Tactiq — Business OS</a></li>
+          <li><a href="/work/evalo">Evalo — Assessment SaaS</a></li>
+          <li><a href="/#capabilities">Capabilities</a></li>
+          <li><a href="/#engagement">Approach</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">Live Deployments</p>
+        <ul>
+          <li><a href="https://tactiq-web.onrender.com/" target="_blank" rel="noopener noreferrer">Tactiq Live App <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://tactiq-web.onrender.com/docs" target="_blank" rel="noopener noreferrer">Tactiq Public Docs <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://evalo-ph.pages.dev/platform" target="_blank" rel="noopener noreferrer">Evalo Live Platform <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://evalo-ph.pages.dev/platform#demo" target="_blank" rel="noopener noreferrer">Evalo Interactive Demo <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span class="mono">© 2026 OUR SOFTWARE STUDIO</span>
+      <span class="mono footer-meta-verify">0 CONSOLE ERRORS · RUST · AXUM · SSR · <a class="footer-meta-link" href="/api/portfolio">/API/PORTFOLIO <span aria-hidden="true">↗</span></a></span>
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="contact-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" hidden>
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-panel" role="document">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow drawer-eyebrow">DIRECT INQUIRY</p>
+          <h2 id="drawer-title">Start a Conversation</h2>
+        </div>
+        <button class="drawer-close" type="button" data-close-drawer aria-label="Close contact drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-email-box">
+          <div>
+            <span class="mono drawer-email-lbl">DIRECT EMAIL</span>
+            <span class="mono drawer-email-addr" data-email-value>inquiries@oursoftwarestudio.dev</span>
+          </div>
+          <button class="btn btn-secondary btn-copy" type="button" data-copy-email="inquiries@oursoftwarestudio.dev">Copy Email</button>
+        </div>
+
+        <form class="drawer-form" id="inquiry-form" novalidate>
+          <fieldset class="drawer-fieldset">
+            <legend class="mono drawer-field-lbl">ENGAGEMENT TRACK</legend>
+            <div class="track-selector">
+              <label class="track-option">
+                <input type="radio" name="track" value="Custom Multi-Tenant SaaS" checked>
+                <span class="track-option-box">
+                  <span class="track-option-title">Custom Multi-Tenant SaaS</span>
+                  <span class="track-option-sub">End-to-end platform architecture &amp; build</span>
+                </span>
+              </label>
+              <label class="track-option">
+                <input type="radio" name="track" value="Internal Operations & ERP">
+                <span class="track-option-box">
+                  <span class="track-option-title">Internal Operations &amp; ERP</span>
+                  <span class="track-option-sub">Consolidate spreadsheets &amp; approvals</span>
+                </span>
+              </label>
+              <label class="track-option">
+                <input type="radio" name="track" value="White-Label Portal">
+                <span class="track-option-box">
+                  <span class="track-option-title">White-Label Portal</span>
+                  <span class="track-option-sub">Branded multi-tenant partner or campus app</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="drawer-field">
+            <label class="mono drawer-field-lbl" for="inquiry-name">NAME</label>
+            <input class="drawer-input" id="inquiry-name" name="name" type="text" autocomplete="name" placeholder="Your name or organization" required>
+          </div>
+
+          <div class="drawer-field">
+            <label class="mono drawer-field-lbl" for="inquiry-email">WORK EMAIL</label>
+            <input class="drawer-input" id="inquiry-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required>
+          </div>
+
+          <div class="drawer-field">
+            <label class="mono drawer-field-lbl" for="inquiry-message">PROJECT BRIEF</label>
+            <textarea class="drawer-input drawer-textarea" id="inquiry-message" name="message" rows="4" placeholder="Briefly describe the workflow, system, or timeline you are planning." required></textarea>
+          </div>
+
+          <div class="drawer-status" data-form-status role="status" aria-live="polite" hidden></div>
+
+          <button class="btn btn-cobalt drawer-submit" type="submit" data-submit-btn>Send Project Brief</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

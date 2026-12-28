@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Software Studio — Business Software Portfolio</title>
+  <meta name="description" content="Product-led B2B software engineering portfolio showcasing Tactiq (unified CRM, Finance &amp; Projects OS) and Evalo (white-label OMR &amp; proctored assessment SaaS).">
+  <meta name="api-base" content="https://business-profile-api.onrender.com">
+  <meta name="theme-color" content="#0B1B34">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='4' fill='%230B1B34'/%3E%3Crect x='5' y='6' width='5' height='12' fill='%23FFFFFF'/%3E%3Crect x='12' y='6' width='7' height='5' fill='%231D4ED8'/%3E%3Crect x='12' y='13' width='7' height='5' fill='%23FFFFFF' opacity='0.45'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('studio-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('js-motion');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand is-active" href="/" aria-label="Our Software Studio — Home">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="4" fill="var(--navy)"/>
+          <rect x="5" y="6" width="5" height="12" fill="#FFFFFF"/>
+          <rect x="12" y="6" width="7" height="5" fill="#3B82F6"/>
+          <rect x="12" y="13" width="7" height="5" fill="#FFFFFF" opacity="0.45"/>
+        </svg>
+        <span class="brand-name">Our Software Studio</span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="/#products">Work</a>
+        <a href="/#capabilities">Capabilities</a>
+        <a href="/#engagement">Approach</a>
+        <button class="btn btn-cobalt nav-mobile-cta" type="button" data-open-drawer>Start a Conversation</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span class="theme-toggle-label" data-theme-label>Dark</span>
+        </button>
+
+        <button class="btn btn-cobalt header-cta" type="button" data-open-drawer>Start a Conversation</button>
+
+        <button class="nav-toggle" type="button" data-nav-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero-navy">
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-eyebrow mono">BUSINESS SOFTWARE PORTFOLIO · SELECTED PRODUCTION WORK</p>
+          <h1>Software Built for Business Operations.</h1>
+          <p class="hero-lead">We design, engineer, and ship multi-tenant web platforms that replace spreadsheet hand-offs with reliable systems. Inspect two live production products below—no sales gate, no mock case studies.</p>
+          <div class="btn-row hero-actions">
+            <a class="btn btn-cobalt" href="#products">Explore Selected Work <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-navy-outline" href="#engagement">How We Deliver</a>
+          </div>
+        </div>
+
+        <div class="hero-ledger" aria-label="Selected production systems">
+          
+          <a class="hero-system-item" href="/work/tactiq">
+            <div class="hs-top">
+              <span class="mono hs-idx">01</span>
+              <span class="hs-live"><span class="hs-dot" aria-hidden="true"></span>LIVE</span>
+            </div>
+            <div class="hs-name">Tactiq</div>
+            <div class="hs-meta">Business Operating System · B2B SaaS</div>
+            <div class="hs-host mono">tactiq-web.onrender.com <span class="hs-arrow" aria-hidden="true">→</span></div>
+          </a>
+          <a class="hero-system-item" href="/work/evalo">
+            <div class="hs-top">
+              <span class="mono hs-idx">02</span>
+              <span class="hs-live"><span class="hs-dot" aria-hidden="true"></span>LIVE</span>
+            </div>
+            <div class="hs-name">Evalo</div>
+            <div class="hs-meta">White-Label Assessment SaaS · EdTech</div>
+            <div class="hs-host mono">evalo-ph.pages.dev/platform <span class="hs-arrow" aria-hidden="true">→</span></div>
+          </a>
+          <div class="hero-system-meta">
+            <span class="mono hsm-label">DELIVERY SCOPE</span>
+            <p class="hsm-val">End-to-End Delivery</p>
+            <p class="hsm-sub">Architecture, UI/UX, deployment, and public docs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--gallery" id="products">
+      <div class="container">
+        <div class="gallery-head" data-reveal>
+          <div>
+            <p class="eyebrow">SELECTED WORK · 01–02</p>
+            <h2>Live production platforms engineered end to end.</h2>
+          </div>
+          <p class="gallery-lead">Each showcase below pairs a live interactive architecture mockup with direct links to the running product, documentation, and full technical case study.</p>
+        </div>
+
+        <div class="plates-stack">
+          
+        <article class="showcase-plate" id="product-tactiq" data-reveal="card">
+          <div class="plate-info">
+            <div class="plate-meta mono">
+              <span class="plate-num">01</span>
+              <span class="plate-sep" aria-hidden="true">/</span>
+              <span>Business Operating System · B2B SaaS</span>
+            </div>
+            <h3 class="plate-title">Tactiq</h3>
+            <p class="plate-tagline">Plan it. Track it. Bill it.</p>
+            <p class="plate-summary">A unified multi-tenant operating system combining CRM, Finance &amp; Billing, and Project Delivery on a single shared data model—eliminating spreadsheet hand-offs between sales, delivery, and accounting.</p>
+
+            <div class="plate-kpis" aria-label="Tactiq key specs">
+              <div class="plate-kpi"><strong class="plate-kpi-val">3</strong><span class="plate-kpi-lbl">Connected Apps</span></div><div class="plate-kpi"><strong class="plate-kpi-val">4-Tier</strong><span class="plate-kpi-lbl">RBAC &amp; Portal</span></div><div class="plate-kpi"><strong class="plate-kpi-val">5</strong><span class="plate-kpi-lbl">Currencies (PHP–SGD)</span></div>
+            </div>
+
+            <div class="plate-outcome">
+              <span class="mono outcome-lbl">BUSINESS PROBLEM</span>
+              <p>Agencies, software consultancies, and service firms routinely manage deals in one tool, tasks in another, timesheets in a spreadsheet, and invoices in accounting software.</p>
+            </div>
+
+            <ul class="plate-diffs" aria-label="Tactiq key differentiators">
+              <li>Idempotent deal-won handoff</li><li>4-tier RBAC + Client Portal</li><li>5 currencies (PHP–SGD) + ⌘K search</li>
+            </ul>
+
+            <div class="plate-actions">
+              <a class="btn btn-cobalt" href="https://tactiq-web.onrender.com/" target="_blank" rel="noopener noreferrer">Open Live App <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-secondary" href="/work/tactiq">Read Case Study <span aria-hidden="true">→</span></a>
+              <a class="plate-text-link mono" href="https://tactiq-web.onrender.com/docs" target="_blank" rel="noopener noreferrer">Read Public Docs <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="plate-stage" data-parallax="stage">
+            
+        <div class="browser-frame browser-frame--dark" data-tab-group="tactiq" data-reveal="stage">
+          <div class="bf-chrome bf-chrome--dark">
+            <div class="bf-bar">
+              <span class="bf-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="bf-url mono">tactiq-web.onrender.com</span>
+              <span class="bf-badge mono">DARK UI</span>
+            </div>
+            <div class="bf-tabs bf-tabs--dark" role="tablist" aria-label="Tactiq showcase views">
+              <button class="bf-tab is-active" type="button" role="tab" id="tq-btn-crm" aria-selected="true" aria-controls="tq-panel-crm" data-tab-target="tq-panel-crm">CRM Pipeline</button>
+              <button class="bf-tab" type="button" role="tab" id="tq-btn-gantt" aria-selected="false" aria-controls="tq-panel-gantt" data-tab-target="tq-panel-gantt">Projects &amp; Gantt</button>
+              <button class="bf-tab" type="button" role="tab" id="tq-btn-fin" aria-selected="false" aria-controls="tq-panel-fin" data-tab-target="tq-panel-fin">Finance &amp; Billing</button>
+            </div>
+          </div>
+
+          <div class="bf-screen bf-screen--dark">
+            <div class="tab-panel" role="tabpanel" id="tq-panel-crm" aria-labelledby="tq-btn-crm">
+              <div class="mock-head">
+                <div>
+                  <span class="mock-kicker mono">SALES PIPELINE · PHP (₱)</span>
+                  <h4 class="mock-title">6 active deals · ₱2.28M total</h4>
+                </div>
+                <span class="mock-pill mock-pill--green mono">Auto-sync → Projects</span>
+              </div>
+
+              <div class="kanban-grid">
+                <div class="kb-col">
+                  <div class="kb-head"><span>Qualification</span><span class="mono">₱420k</span></div>
+                  <div class="kb-card">
+                    <span class="kb-name">Discovery Scope</span>
+                    <span class="kb-sub mono">2 open deals</span>
+                  </div>
+                </div>
+                <div class="kb-col">
+                  <div class="kb-head"><span>Proposal</span><span class="mono">₱650k</span></div>
+                  <div class="kb-card">
+                    <span class="kb-name">Retainer Quote</span>
+                    <span class="kb-sub mono">Catalog linked</span>
+                  </div>
+                </div>
+                <div class="kb-col">
+                  <div class="kb-head"><span>Negotiation</span><span class="mono">₱310k</span></div>
+                  <div class="kb-card">
+                    <span class="kb-name">Phase 2 Terms</span>
+                    <span class="kb-sub mono">Milestone plan</span>
+                  </div>
+                </div>
+                <div class="kb-col kb-col--won">
+                  <div class="kb-head"><span>Closed Won</span><span class="mono">₱900k</span></div>
+                  <div class="kb-card kb-card--won">
+                    <span class="kb-name">ERP Rollout</span>
+                    <span class="kb-sub">Manila ColdChain</span>
+                    <span class="kb-tag mono">Synced</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mock-footer-bar mono">
+                <span>TRIGGER</span>
+                <span>deal-won:&lt;dealId&gt; → Project Budget + Draft Invoice</span>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="tq-panel-gantt" aria-labelledby="tq-btn-gantt" hidden>
+              <div class="mock-head">
+                <div>
+                  <span class="mock-kicker mono">WEBSITE REDESIGN · 5 PHASES</span>
+                  <h4 class="mock-title">42 tasks · 186h logged</h4>
+                </div>
+                <span class="mock-pill mock-pill--blue mono">62% Budget Used</span>
+              </div>
+
+              <div class="gantt-kpis">
+                <div><span class="mono">MILESTONES</span><strong>68%</strong></div>
+                <div><span class="mono">TO DO / ACTIVE</span><strong>12 / 9</strong></div>
+                <div><span class="mono">REVIEW / DONE</span><strong>4 / 17</strong></div>
+              </div>
+
+              <div class="gantt-chart" aria-label="10-week project Gantt timeline">
+                <div class="gantt-row">
+                  <span class="gantt-lbl">Discovery</span>
+                  <div class="gantt-track"><i class="gantt-bar gantt-bar--done" style="left:0%;width:22%"></i></div>
+                </div>
+                <div class="gantt-row">
+                  <span class="gantt-lbl">UX &amp; Design</span>
+                  <div class="gantt-track"><i class="gantt-bar gantt-bar--done" style="left:18%;width:26%"></i></div>
+                </div>
+                <div class="gantt-row">
+                  <span class="gantt-lbl">Development</span>
+                  <div class="gantt-track"><i class="gantt-bar gantt-bar--active" style="left:38%;width:38%"></i></div>
+                </div>
+                <div class="gantt-row">
+                  <span class="gantt-lbl">QA &amp; UAT</span>
+                  <div class="gantt-track"><i class="gantt-bar gantt-bar--warn" style="left:68%;width:20%"></i></div>
+                </div>
+                <div class="gantt-row">
+                  <span class="gantt-lbl">Launch</span>
+                  <div class="gantt-track"><i class="gantt-bar gantt-bar--muted" style="left:85%;width:15%"></i></div>
+                </div>
+              </div>
+
+              <div class="mock-footer-bar mono">
+                <span>APPROVALS</span>
+                <span>Weekly timesheets &amp; rebillable expenses routed to Manager</span>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="tq-panel-fin" aria-labelledby="tq-btn-fin" hidden>
+              <div class="mock-head">
+                <div>
+                  <span class="mock-kicker mono">FINANCE DASHBOARD · LIVE LEDGER</span>
+                  <h4 class="mock-title">Receivables &amp; Invoice Lifecycle</h4>
+                </div>
+                <span class="mock-pill mock-pill--green mono">Multi-currency</span>
+              </div>
+
+              <div class="fin-kpis">
+                <div class="fin-kpi">
+                  <span class="mono">OUTSTANDING</span>
+                  <strong>₱190,000</strong>
+                </div>
+                <div class="fin-kpi">
+                  <span class="mono">PAID THIS MONTH</span>
+                  <strong class="txt-mint">₱450,000</strong>
+                </div>
+                <div class="fin-kpi">
+                  <span class="mono">NET CASH FLOW</span>
+                  <strong class="txt-sky">+₱382,000</strong>
+                </div>
+              </div>
+
+              <div class="inv-list">
+                <div class="inv-row">
+                  <span class="mono inv-id">INV-0042</span>
+                  <span class="inv-desc">Milestone billing · settled</span>
+                  <span class="inv-badge inv-paid mono">Paid</span>
+                </div>
+                <div class="inv-row">
+                  <span class="mono inv-id">INV-0043</span>
+                  <span class="inv-desc">Issued · payment tracked</span>
+                  <span class="inv-badge inv-sent mono">Sent</span>
+                </div>
+                <div class="inv-row">
+                  <span class="mono inv-id">INV-0044</span>
+                  <span class="inv-desc">Past due · flagged in ledger</span>
+                  <span class="inv-badge inv-overdue mono">Overdue</span>
+                </div>
+                <div class="inv-row">
+                  <span class="mono inv-id">INV-0045</span>
+                  <span class="inv-desc">Drafted from won deal</span>
+                  <span class="inv-badge inv-draft mono">Draft</span>
+                </div>
+              </div>
+
+              <div class="mock-footer-bar mono">
+                <span>LIFECYCLE</span>
+                <span>Quote → Draft → Sent → Partially Paid → Paid</span>
+              </div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </article>
+        <article class="showcase-plate showcase-plate--reverse" id="product-evalo" data-reveal="card">
+          <div class="plate-info">
+            <div class="plate-meta mono">
+              <span class="plate-num">02</span>
+              <span class="plate-sep" aria-hidden="true">/</span>
+              <span>White-Label Assessment SaaS · EdTech</span>
+            </div>
+            <h3 class="plate-title">Evalo</h3>
+            <p class="plate-tagline">Evaluation · Verification · Assessment · Learning · Oversight</p>
+            <p class="plate-summary">A multi-tenant, white-label classroom assessment and student review portal unifying under-2-second paper OMR bubble-sheet scanning, fullscreen proctored online exam lobbies, server-verified answer keys, Study Studio flashcards, and A–Z Excel gradebooks.</p>
+
+            <div class="plate-kpis" aria-label="Evalo key specs">
+              <div class="plate-kpi"><strong class="plate-kpi-val">&lt; 2.0s</strong><span class="plate-kpi-lbl">OMR Read Time</span></div><div class="plate-kpi"><strong class="plate-kpi-val">3</strong><span class="plate-kpi-lbl">Public Live Demos</span></div><div class="plate-kpi"><strong class="plate-kpi-val">A–Z</strong><span class="plate-kpi-lbl">.xlsx Gradebooks</span></div>
+            </div>
+
+            <div class="plate-outcome">
+              <span class="mono outcome-lbl">BUSINESS PROBLEM</span>
+              <p>Schools and instructors running regular activities, long quizzes, and midterms spend hours manually checking paper bubble sheets and sorting spreadsheets alphabetically before submitting grades.</p>
+            </div>
+
+            <ul class="plate-diffs" aria-label="Evalo key differentiators">
+              <li>&lt; 2.0s optical OMR grading</li><li>Fullscreen proctored exam lobbies</li><li>11-digit Student ID + A–Z .xlsx exports</li>
+            </ul>
+
+            <div class="plate-actions">
+              <a class="btn btn-cobalt" href="https://evalo-ph.pages.dev/platform" target="_blank" rel="noopener noreferrer">Open Live Platform <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-secondary" href="/work/evalo">Read Case Study <span aria-hidden="true">→</span></a>
+              <a class="plate-text-link mono" href="https://evalo-ph.pages.dev/platform#demo" target="_blank" rel="noopener noreferrer">Try Interactive Demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="plate-stage" data-parallax="stage">
+            
+        <div class="browser-frame browser-frame--light" data-tab-group="evalo" data-reveal="stage">
+          <div class="bf-chrome bf-chrome--light">
+            <div class="bf-bar bf-bar--light">
+              <span class="bf-dots bf-dots--light" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="bf-url bf-url--light mono">evalo-ph.pages.dev/platform</span>
+              <span class="bf-badge bf-badge--light mono">WHITE-LABEL</span>
+            </div>
+            <div class="bf-tabs bf-tabs--light" role="tablist" aria-label="Evalo showcase views">
+              <button class="bf-tab is-active" type="button" role="tab" id="ev-btn-omr" aria-selected="true" aria-controls="ev-panel-omr" data-tab-target="ev-panel-omr">OMR Scanner</button>
+              <button class="bf-tab" type="button" role="tab" id="ev-btn-proctor" aria-selected="false" aria-controls="ev-panel-proctor" data-tab-target="ev-panel-proctor">Live Proctor</button>
+              <button class="bf-tab" type="button" role="tab" id="ev-btn-exam" aria-selected="false" aria-controls="ev-panel-exam" data-tab-target="ev-panel-exam">Exam &amp; Keys</button>
+            </div>
+          </div>
+
+          <div class="bf-screen bf-screen--light">
+            <div class="tab-panel" role="tabpanel" id="ev-panel-omr" aria-labelledby="ev-btn-omr">
+              <div class="ev-omr-layout">
+                <div class="omr-sheet" aria-label="Optical bubble sheet preview">
+                  <div class="omr-sheet-head mono">
+                    <span>ID · 01000123456</span>
+                    <span>CS-201</span>
+                  </div>
+                  <div class="omr-row"><span class="mono">01</span><i class="b">A</i><i class="b is-fill">B</i><i class="b">C</i><i class="b">D</i><span class="omr-ok mono">OK</span></div>
+                  <div class="omr-row"><span class="mono">02</span><i class="b">A</i><i class="b">B</i><i class="b is-fill">C</i><i class="b">D</i><span class="omr-ok mono">OK</span></div>
+                  <div class="omr-row"><span class="mono">03</span><i class="b is-fill">A</i><i class="b">B</i><i class="b">C</i><i class="b">D</i><span class="omr-ok mono">OK</span></div>
+                  <div class="omr-row"><span class="mono">04</span><i class="b">A</i><i class="b">B</i><i class="b">C</i><i class="b is-fill">D</i><span class="omr-ok mono">OK</span></div>
+                  <div class="omr-row"><span class="mono">05</span><i class="b">A</i><i class="b is-override">B</i><i class="b">C</i><i class="b">D</i><span class="omr-edit mono">FIX</span></div>
+                </div>
+
+                <div class="omr-readout">
+                  <span class="ev-kicker mono">OPTICAL DESKEW READ</span>
+                  <div class="omr-big">&lt; 2.0s</div>
+                  <p class="omr-sub">per printed bubble sheet</p>
+                  <div class="omr-stat"><span>Score view</span><strong class="mono">Server-verified</strong></div>
+                  <div class="omr-stat"><span>Override</span><strong class="mono">1-Click edit</strong></div>
+                  <div class="omr-stat"><span>Gradebook</span><strong class="mono">A–Z .xlsx</strong></div>
+                </div>
+              </div>
+              <div class="mock-footer-bar mock-footer-bar--light mono">
+                <span>PIPELINE</span>
+                <span>Camera / Batch Photo → Deskew → Override → A–Z Excel</span>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="ev-panel-proctor" aria-labelledby="ev-btn-proctor" hidden>
+              <div class="ev-mock-head">
+                <div>
+                  <span class="ev-kicker mono">SECTION: CS-201 · PRE-FINAL LONG QUIZ</span>
+                  <h4 class="ev-title">Present: 5 / 6 · 1 Absent · 2 Submitted</h4>
+                </div>
+                <span class="ev-chip mono">Lobby Locked</span>
+              </div>
+
+              <div class="roster-grid">
+                <div class="r-card">
+                  <div class="r-top"><span class="r-av">MS</span><span class="r-badge r-sub mono">Submitted</span></div>
+                  <div class="r-name">Mia Santos</div>
+                  <div class="r-id mono">0200-0001 · 84%</div>
+                </div>
+                <div class="r-card">
+                  <div class="r-top"><span class="r-av">AC</span><span class="r-badge r-sub mono">Submitted</span></div>
+                  <div class="r-name">Andrea Cruz</div>
+                  <div class="r-id mono">0200-0002 · 42/50</div>
+                </div>
+                <div class="r-card">
+                  <div class="r-top"><span class="r-av">KR</span><span class="r-badge r-take mono">Taking</span></div>
+                  <div class="r-name">Kyla Reyes</div>
+                  <div class="r-id mono">0200-0003 · Live</div>
+                </div>
+                <div class="r-card r-card--flag">
+                  <div class="r-top"><span class="r-av r-av--flag">AR</span><span class="r-badge r-flag mono">Flagged (2)</span></div>
+                  <div class="r-name">Alex Rivera</div>
+                  <div class="r-id mono">0200-0004 · 2x Flag</div>
+                </div>
+                <div class="r-card">
+                  <div class="r-top"><span class="r-av">DV</span><span class="r-badge r-wait mono">In Lobby</span></div>
+                  <div class="r-name">Daniel Vega</div>
+                  <div class="r-id mono">0200-0005 · Ready</div>
+                </div>
+                <div class="r-card r-card--abs">
+                  <div class="r-top"><span class="r-av">JL</span><span class="r-badge r-abs mono">Absent</span></div>
+                  <div class="r-name">Jordan Lee</div>
+                  <div class="r-id mono">0200-0006 · 0/50</div>
+                </div>
+              </div>
+
+              <div class="mock-footer-bar mock-footer-bar--light mono">
+                <span>CONTROLS</span>
+                <span>Lock Lobby · Pause Exam · End Exam · Export .xlsx</span>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="ev-panel-exam" aria-labelledby="ev-btn-exam" hidden>
+              <div class="ev-mock-head">
+                <div>
+                  <span class="ev-kicker mono">LONG QUIZ 02 · PROCTORED DEMO</span>
+                  <h4 class="ev-title">Dynamic Scrambling &amp; Answer Keys</h4>
+                </div>
+                <span class="ev-timer mono">15:00</span>
+              </div>
+
+              <div class="q-jump" aria-label="Question progress grid">
+                <span class="q-num is-done mono">1</span>
+                <span class="q-num is-cur mono">2</span>
+                <span class="q-num mono">3</span>
+                <span class="q-num mono">4</span>
+                <span class="q-num mono">5</span>
+                <span class="q-meta mono">Answered: 1 / 5 · Single-session lock</span>
+              </div>
+
+              <div class="q-choices">
+                <div class="q-opt"><span class="mono">A</span><span>Shuffles display order only on client</span></div>
+                <div class="q-opt is-key"><span class="mono">B</span><span>Scrambling with server-verified official key</span><em class="mono">KEY</em></div>
+                <div class="q-opt"><span class="mono">C</span><span>Unverified browser-side final score</span></div>
+                <div class="q-opt"><span class="mono">D</span><span>PDF handouts converted to 3D flashcards</span></div>
+              </div>
+
+              <div class="mock-footer-bar mock-footer-bar--light mono">
+                <span>POST-EXAM</span>
+                <span>Missed-Item Key Review + Study Circle Flashcards</span>
+              </div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="capabilities">
+      <div class="container cap-layout">
+        <aside class="cap-aside" data-reveal>
+          <p class="eyebrow">CAPABILITIES &amp; PROOF</p>
+          <h2>Why businesses trust our engineering.</h2>
+          <p class="cap-aside-copy">Instead of abstract claims, every capability on the right is backed by observable architecture running in Tactiq and Evalo right now.</p>
+          <div class="cap-stats-grid">
+            
+            <div class="cap-stat">
+              <span class="cap-stat-val">2</span>
+              <span class="cap-stat-lbl">Live production platforms</span>
+            </div>
+            <div class="cap-stat">
+              <span class="cap-stat-val">0</span>
+              <span class="cap-stat-lbl">Console or runtime errors</span>
+            </div>
+            <div class="cap-stat">
+              <span class="cap-stat-val">End-to-End</span>
+              <span class="cap-stat-lbl">Full product delivery</span>
+            </div>
+            <div class="cap-stat">
+              <span class="cap-stat-val">PH &amp; Global</span>
+              <span class="cap-stat-lbl">Regional defaults built in</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="cap-list">
+          
+            <article class="cap-row" data-reveal="card" data-reveal-delay="0">
+              <div class="cap-row-num mono">01</div>
+              <div class="cap-row-body">
+                <h3>Multi-Tenant &amp; White-Label Architecture</h3>
+                <p class="cap-row-value">Onboard new organizations, departments, or client workspaces onto one codebase while keeping every tenant&#x27;s data, branding, and URLs strictly isolated.</p>
+                <p class="cap-row-evidence"><strong>Live evidence:</strong> Tactiq isolates teams under /&lt;workspace-slug&gt;/crm|finance|projects namespaces with unlimited workspaces per account. Evalo provisions white-label school portals under /p/[slug] and custom subdomains with per-tenant logos and ID prefixes.</p>
+                <div class="cap-row-links"><a class="cap-proof-link" href="/work/tactiq">Inspect Tactiq <span aria-hidden="true">→</span></a><a class="cap-proof-link" href="/work/evalo">Inspect Evalo <span aria-hidden="true">→</span></a></div>
+              </div>
+            </article>
+            <article class="cap-row" data-reveal="card" data-reveal-delay="80">
+              <div class="cap-row-num mono">02</div>
+              <div class="cap-row-body">
+                <h3>Workflow Automation &amp; Data Integrity</h3>
+                <p class="cap-row-value">Eliminate duplicate entries, missed hand-offs, and tampered records by enforcing state transitions and calculations on the server.</p>
+                <p class="cap-row-evidence"><strong>Live evidence:</strong> Tactiq uses idempotent deal-won:&lt;dealId&gt; automation keys so reopening and reclosing a deal never creates duplicate projects or invoices. Evalo scrambles quiz choices dynamically while computing authoritative scores strictly server-side.</p>
+                <div class="cap-row-links"><a class="cap-proof-link" href="https://tactiq-web.onrender.com/docs" target="_blank" rel="noopener noreferrer">Tactiq Docs <span aria-hidden="true">↗</span></a><a class="cap-proof-link" href="https://evalo-ph.pages.dev/platform#demo" target="_blank" rel="noopener noreferrer">Evalo Demo <span aria-hidden="true">↗</span></a></div>
+              </div>
+            </article>
+            <article class="cap-row" data-reveal="card" data-reveal-delay="160">
+              <div class="cap-row-num mono">03</div>
+              <div class="cap-row-body">
+                <h3>High-Trust Operational Interfaces</h3>
+                <p class="cap-row-value">Staff adopt software faster when complex daily work—scanning sheets, proctoring rooms, triaging deals, approving timesheets—feels fast, calm, and legible.</p>
+                <p class="cap-row-evidence"><strong>Live evidence:</strong> Evalo pairs live camera OMR scanning (&lt; 2.0s per sheet with 1-click overrides) with real-time proctor telemetry and fullscreen focus-exit locks. Tactiq pairs ⌘K global cross-app search with Kanban, Gantt timelines, and keyboard-accessible previews.</p>
+                <div class="cap-row-links"><a class="cap-proof-link" href="https://evalo-ph.pages.dev/platform" target="_blank" rel="noopener noreferrer">Evalo Live Platform <span aria-hidden="true">↗</span></a></div>
+              </div>
+            </article>
+            <article class="cap-row" data-reveal="card" data-reveal-delay="240">
+              <div class="cap-row-num mono">04</div>
+              <div class="cap-row-body">
+                <h3>Built for Philippine &amp; Regional Reality</h3>
+                <p class="cap-row-value">Software fails in practice when it ignores local identifiers, currencies, academic calendars, or spreadsheet export habits.</p>
+                <p class="cap-row-evidence"><strong>Live evidence:</strong> Tactiq defaults to PHP (₱) and Asia/Manila (GMT+8) alongside USD, EUR, GBP, and SGD with CSV migration from Excel, Trello, or Jira. Evalo supports 11-digit Student IDs, Philippine academic quiz workflows, and A–Z surname-sorted .xlsx gradebooks.</p>
+                <div class="cap-row-links"><a class="cap-proof-link" href="https://tactiq-web.onrender.com/" target="_blank" rel="noopener noreferrer">Tactiq Live App <span aria-hidden="true">↗</span></a><a class="cap-proof-link" href="/work/evalo">Evalo Case Study <span aria-hidden="true">→</span></a></div>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alabaster" id="engagement">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">HOW WE WORK</p>
+          <h2>Built for teams replacing fragile operational workflows.</h2>
+          <p class="section-lead">Three engagement models covering new SaaS products, internal operations consolidation, and white-label partner portals.</p>
+        </div>
+
+        <div class="track-grid">
+          
+          <article class="track-card" data-reveal="card" data-reveal-delay="0">
+            <div class="track-top">
+              <span class="mono track-index">TRACK 01</span>
+            </div>
+            <h3>Custom Multi-Tenant SaaS Builds</h3>
+            <p class="track-fit">Founders and operators turning a repeatable workflow into a scalable product.</p>
+            <p class="track-summary">We design the shared database schema, tenant boundaries, authentication, billing or quota logic, core workflows, and operator documentation so the product is ready for real organizations from day one.</p>
+            <ul class="track-list"><li>Tenant-isolated data model &amp; RBAC permissions</li><li>Production web interface with light/dark ergonomics</li><li>Core workflow automations &amp; audit logging</li><li>Public onboarding documentation &amp; deployment setup</li></ul>
+          </article>
+          <article class="track-card" data-reveal="card" data-reveal-delay="90">
+            <div class="track-top">
+              <span class="mono track-index">TRACK 02</span>
+            </div>
+            <h3>Internal Operations &amp; ERP Consolidation</h3>
+            <p class="track-fit">Agencies, consultancies, schools, and service firms outgrowing disconnected tools.</p>
+            <p class="track-summary">We replace fragile spreadsheet hand-offs with a single unified workspace connecting intake, execution, approvals, and reporting—with CSV imports and clean .xlsx exports where teams still need them.</p>
+            <ul class="track-list"><li>Process mapping from current spreadsheets &amp; tools</li><li>Role-scoped dashboards for leadership, managers, and staff</li><li>Automated cross-department hand-offs &amp; approvals</li><li>Clean Excel / CSV migration and export pipelines</li></ul>
+          </article>
+          <article class="track-card" data-reveal="card" data-reveal-delay="180">
+            <div class="track-top">
+              <span class="mono track-index">TRACK 03</span>
+            </div>
+            <h3>White-Label Portals &amp; Client Systems</h3>
+            <p class="track-fit">Institutions and B2B groups delivering branded experiences to multiple partners or campuses.</p>
+            <p class="track-summary">One maintained engineering platform configured per partner with custom slugs, logos, ID rules, and isolated single sign-on—lowering long-term maintenance cost while protecting client trust.</p>
+            <ul class="track-list"><li>Per-tenant /p/[slug] or subdomain routing</li><li>Google OAuth 2.0 &amp; organization ID sign-in</li><li>Single-session protection &amp; security response headers</li><li>Branded exports and read-only partner or student views</li></ul>
+          </article>
+        </div>
+
+        <div class="timeline-band">
+          <div class="timeline-head">
+            <p class="eyebrow">DELIVERY APPROACH</p>
+            <h3>Four structured phases from operational audit to production handoff</h3>
+          </div>
+          <div class="timeline-grid">
+            
+          <div class="timeline-step" data-reveal="card" data-reveal-delay="0">
+            <span class="mono tl-num">01</span>
+            <h4>Operational Audit &amp; Data Model</h4>
+            <p>Map real roles, edge cases, approval gates, and failure modes before writing interface code. Lock down tenant boundaries and authoritative state transitions early.</p>
+          </div>
+          <div class="timeline-step" data-reveal="card" data-reveal-delay="80">
+            <span class="mono tl-num">02</span>
+            <h4>Core Workflow Slice</h4>
+            <p>Ship the primary end-to-end transaction first (e.g., deal close to invoice, or sheet scan to verified gradebook) inside a working deployed environment.</p>
+          </div>
+          <div class="timeline-step" data-reveal="card" data-reveal-delay="160">
+            <span class="mono tl-num">03</span>
+            <h4>Operational Controls &amp; Telemetry</h4>
+            <p>Add RBAC enforcement, audit trails, idempotent automations, exports, keyboard navigation, and recovery overrides so non-technical staff stay unblocked.</p>
+          </div>
+          <div class="timeline-step" data-reveal="card" data-reveal-delay="240">
+            <span class="mono tl-num">04</span>
+            <h4>Hardening &amp; Documentation</h4>
+            <p>Verify zero console/runtime errors, tighten browser security headers, write clear public or internal guides, and hand off clean operational ownership.</p>
+          </div>
+          </div>
+        </div>
+
+        <div class="engagement-cta" data-reveal="card">
+          <div class="engagement-cta-copy">
+            <p class="mono engagement-cta-eyebrow">NEXT STEP</p>
+            <h3>Have a workflow or multi-tenant platform to build?</h3>
+            <p>Share a short project brief or copy our direct email to start a scoped technical conversation.</p>
+          </div>
+          <button class="btn btn-cobalt" type="button" data-open-drawer>Start a Conversation</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-band">
+      <div class="container">
+        <div class="closing-head" data-reveal>
+          <p class="hero-eyebrow mono">DIRECT VERIFICATION</p>
+          <h2>Evaluate the live software firsthand.</h2>
+          <p class="closing-lead">Both flagship products are publicly accessible without scheduling a call. Launch either platform or review the full engineering case studies below.</p>
+        </div>
+        <div class="launch-grid">
+          
+          <article class="launch-card" data-reveal="card" data-reveal-delay="0">
+            <div class="launch-top">
+              <span class="mono launch-idx">01 / TACTIQ</span>
+              <span class="hs-live"><span class="hs-dot" aria-hidden="true"></span>PUBLIC</span>
+            </div>
+            <h3>Tactiq</h3>
+            <p class="launch-cat">Business Operating System · B2B SaaS</p>
+            <p class="launch-summary">Plan it. Track it. Bill it.</p>
+            <div class="launch-actions">
+              <a class="btn btn-light" href="https://tactiq-web.onrender.com/" target="_blank" rel="noopener noreferrer">Open Live App <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-navy-outline" href="/work/tactiq">Case Study →</a>
+            </div>
+          </article>
+          <article class="launch-card" data-reveal="card" data-reveal-delay="100">
+            <div class="launch-top">
+              <span class="mono launch-idx">02 / EVALO</span>
+              <span class="hs-live"><span class="hs-dot" aria-hidden="true"></span>PUBLIC</span>
+            </div>
+            <h3>Evalo</h3>
+            <p class="launch-cat">White-Label Assessment SaaS · EdTech</p>
+            <p class="launch-summary">Evaluation · Verification · Assessment · Learning · Oversight</p>
+            <div class="launch-actions">
+              <a class="btn btn-light" href="https://evalo-ph.pages.dev/platform" target="_blank" rel="noopener noreferrer">Open Live Platform <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-navy-outline" href="/work/evalo">Case Study →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="4" fill="var(--navy)"/>
+            <rect x="5" y="6" width="5" height="12" fill="#FFFFFF"/>
+            <rect x="12" y="6" width="7" height="5" fill="#3B82F6"/>
+            <rect x="12" y="13" width="7" height="5" fill="#FFFFFF" opacity="0.45"/>
+          </svg>
+          <span>Our Software Studio</span>
+        </div>
+        <p class="footer-copy">Product-led portfolio served natively by Rust &amp; Axum. Every product claim links directly to a live public deployment.</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">Portfolio</p>
+        <ul>
+          <li><a href="/#products">Work</a></li>
+          <li><a href="/work/tactiq">Tactiq — Business OS</a></li>
+          <li><a href="/work/evalo">Evalo — Assessment SaaS</a></li>
+          <li><a href="/#capabilities">Capabilities</a></li>
+          <li><a href="/#engagement">Approach</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">Live Deployments</p>
+        <ul>
+          <li><a href="https://tactiq-web.onrender.com/" target="_blank" rel="noopener noreferrer">Tactiq Live App <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://tactiq-web.onrender.com/docs" target="_blank" rel="noopener noreferrer">Tactiq Public Docs <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://evalo-ph.pages.dev/platform" target="_blank" rel="noopener noreferrer">Evalo Live Platform <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://evalo-ph.pages.dev/platform#demo" target="_blank" rel="noopener noreferrer">Evalo Interactive Demo <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span class="mono">© 2026 OUR SOFTWARE STUDIO</span>
+      <span class="mono footer-meta-verify">0 CONSOLE ERRORS · RUST · AXUM · SSR · <a class="footer-meta-link" href="/api/portfolio">/API/PORTFOLIO <span aria-hidden="true">↗</span></a></span>
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="contact-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" hidden>
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-panel" role="document">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow drawer-eyebrow">DIRECT INQUIRY</p>
+          <h2 id="drawer-title">Start a Conversation</h2>
+        </div>
+        <button class="drawer-close" type="button" data-close-drawer aria-label="Close contact drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-email-box">
+          <div>
+            <span class="mono drawer-email-lbl">DIRECT EMAIL</span>
+            <span class="mono drawer-email-addr" data-email-value>inquiries@oursoftwarestudio.dev</span>
+          </div>
+          <button class="btn btn-secondary btn-copy" type="button" data-copy-email="inquiries@oursoftwarestudio.dev">Copy Email</button>
+        </div>
+
+        <form class="drawer-form" id="inquiry-form" novalidate>
+          <fieldset class="drawer-fieldset">
+            <legend class="mono drawer-field-lbl">ENGAGEMENT TRACK</legend>
+            <div class="track-selector">
+              <label class="track-option">
+                <input type="radio" name="track" value="Custom Multi-Tenant SaaS" checked>
+                <span class="track-option-box">
+                  <span class="track-option-title">Custom Multi-Tenant SaaS</span>
+                  <span class="track-option-sub">End-to-end platform architecture &amp; build</span>
+                </span>
+              </label>
+              <label class="track-option">
+                <input type="radio" name="track" value="Internal Operations & ERP">
+                <span class="track-option-box">
+                  <span class="track-option-title">Internal Operations &amp; ERP</span>
+                  <span class="track-option-sub">Consolidate spreadsheets &amp; approvals</span>
+                </span>
+              </label>
+              <label class="track-option">
+                <input type="radio" name="track" value="White-Label Portal">
+                <span class="track-option-box">
+                  <span class="track-option-title">White-Label Portal</span>
+                  <span class="track-option-sub">Branded multi-tenant partner or campus app</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="drawer-field">
+            <label class="mono drawer-field-lbl" for="inquiry-name">NAME</label>
+            <input class="drawer-input" id="inquiry-name" name="name" type="text" autocomplete="name" placeholder="Your name or organization" required>
+          </div>
+
+          <div class="drawer-field">
+            <label class="mono drawer-field-lbl" for="inquiry-email">WORK EMAIL</label>
+            <input class="drawer-input" id="inquiry-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required>
+          </div>
+
+          <div class="drawer-field">
+            <label class="mono drawer-field-lbl" for="inquiry-message">PROJECT BRIEF</label>
+            <textarea class="drawer-input drawer-textarea" id="inquiry-message" name="message" rows="4" placeholder="Briefly describe the workflow, system, or timeline you are planning." required></textarea>
+          </div>
+
+          <div class="drawer-status" data-form-status role="status" aria-live="polite" hidden></div>
+
+          <button class="btn btn-cobalt drawer-submit" type="submit" data-submit-btn>Send Project Brief</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
