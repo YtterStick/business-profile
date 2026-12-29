@@ -779,6 +779,18 @@
         "Single-session protection & security response headers",
         "Branded exports and read-only partner or student views"
       ]
+    },
+    {
+      "index": "04",
+      "title": "Custom Software & System Integration",
+      "best_for": "Teams needing a bespoke application, new features, or work on an existing system.",
+      "summary": "Whether you're starting from scratch or extending software you already run, we adapt to your stack and build around your exact workflow without forcing a rigid template.",
+      "deliverables": [
+        "Bespoke web applications built to your exact requirements",
+        "Feature additions, refactors, and legacy system modernization",
+        "Third-party API, payment, and internal tool integrations",
+        "Clean handoff with documentation and deployment support"
+      ]
     }
   ],
   "delivery_process": [
