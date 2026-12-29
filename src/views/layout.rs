@@ -115,7 +115,7 @@ pub fn render_page(
         <ul>
           <li><a href="/#products">Work</a></li>
           <li><a href="/work/tactiq">Tactiq — Business OS</a></li>
-          <li><a href="/work/evalo">Evalo — Assessment SaaS</a></li>
+          <li><a href="/work/campusbento">CampusBento — Assessment SaaS</a></li>
           <li><a href="/#capabilities">Capabilities</a></li>
           <li><a href="/#engagement">Approach</a></li>
         </ul>
@@ -126,8 +126,8 @@ pub fn render_page(
         <ul>
           <li><a href="https://tactiq-web.onrender.com/" target="_blank" rel="noopener noreferrer">Tactiq Live App <span aria-hidden="true">↗</span></a></li>
           <li><a href="https://tactiq-web.onrender.com/docs" target="_blank" rel="noopener noreferrer">Tactiq Public Docs <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://evalo-ph.pages.dev/platform" target="_blank" rel="noopener noreferrer">Evalo Live Platform <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://evalo-ph.pages.dev/platform#demo" target="_blank" rel="noopener noreferrer">Evalo Interactive Demo <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://campus-bento.pages.dev/platform" target="_blank" rel="noopener noreferrer">CampusBento Live Platform <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://campus-bento.pages.dev/platform#demo" target="_blank" rel="noopener noreferrer">CampusBento Interactive Demo <span aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
     </div>
@@ -261,7 +261,7 @@ pub fn render_not_found(studio: &StudioProfile) -> String {
         <div class="btn-row">
           <a class="btn btn-primary" href="/">Return to Portfolio</a>
           <a class="btn btn-secondary" href="/work/tactiq">Tactiq Case Study</a>
-          <a class="btn btn-secondary" href="/work/evalo">Evalo Case Study</a>
+          <a class="btn btn-secondary" href="/work/campusbento">CampusBento Case Study</a>
         </div>
       </div>
     </section>

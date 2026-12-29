@@ -98,6 +98,12 @@ pub fn render_home(studio: &StudioProfile) -> String {
             deliv_html.push_str(&format!("<li>{}</li>", escape(item)));
         }
         let delay = idx * 90;
+        let drawer_track_val = match track.index {
+            "01" => "Custom Multi-Tenant SaaS",
+            "02" => "Internal Operations & ERP",
+            "03" => "White-Label Portal",
+            _ => "Custom Software & System Integration",
+        };
         engagements_html.push_str(&format!(
             r#"
           <article class="track-card" data-reveal="card" data-reveal-delay="{delay}">
@@ -108,12 +114,16 @@ pub fn render_home(studio: &StudioProfile) -> String {
             <p class="track-fit">{best_for}</p>
             <p class="track-summary">{summary}</p>
             <ul class="track-list">{deliv_html}</ul>
+            <div class="track-footer">
+              <button class="track-cta-btn mono" type="button" data-open-drawer data-track="{drawer_track}">Inquire About Track {index} <span aria-hidden="true">→</span></button>
+            </div>
           </article>"#,
             index = escape(track.index),
             title = escape(track.title),
             best_for = escape(track.best_for),
             summary = escape(track.summary),
             deliv_html = deliv_html,
+            drawer_track = escape(drawer_track_val),
         ));
     }
 
@@ -167,12 +177,12 @@ pub fn render_home(studio: &StudioProfile) -> String {
     <section class="hero-navy">
       <div class="container">
         <div class="hero-content">
-          <p class="hero-eyebrow mono">BUSINESS SOFTWARE PORTFOLIO · SELECTED PRODUCTION WORK</p>
-          <h1>Software Built for Business Operations.</h1>
-          <p class="hero-lead">We design, engineer, and ship multi-tenant web platforms that replace spreadsheet hand-offs with reliable systems. Inspect two live production products below—no sales gate, no mock case studies.</p>
+          <p class="hero-eyebrow mono">{hero_eyebrow}</p>
+          <h1>{hero_headline}</h1>
+          <p class="hero-lead">{hero_subheadline}</p>
           <div class="btn-row hero-actions">
-            <a class="btn btn-cobalt" href="#products">Explore Selected Work <span aria-hidden="true">↓</span></a>
-            <a class="btn btn-navy-outline" href="#engagement">How We Deliver</a>
+            <button class="btn btn-cobalt" type="button" data-open-drawer>Start a Conversation <span aria-hidden="true">→</span></button>
+            <a class="btn btn-navy-outline" href="#products">Explore Live Work <span aria-hidden="true">↓</span></a>
           </div>
         </div>
 
@@ -192,9 +202,9 @@ pub fn render_home(studio: &StudioProfile) -> String {
         <div class="gallery-head" data-reveal>
           <div>
             <p class="eyebrow">SELECTED WORK · 01–02</p>
-            <h2>Live production platforms engineered end to end.</h2>
+            <h2>Two live systems showing the caliber we build for clients.</h2>
           </div>
-          <p class="gallery-lead">Each showcase below pairs a live interactive architecture mockup with direct links to the running product, documentation, and full technical case study.</p>
+          <p class="gallery-lead">Whether you need a custom ERP, client portal, booking system, or internal web application, inspect two production platforms we engineered from database to deployment.</p>
         </div>
 
         <div class="plates-stack">
@@ -208,7 +218,7 @@ pub fn render_home(studio: &StudioProfile) -> String {
         <aside class="cap-aside" data-reveal>
           <p class="eyebrow">CAPABILITIES &amp; PROOF</p>
           <h2>Why businesses trust our engineering.</h2>
-          <p class="cap-aside-copy">Instead of abstract claims, every capability on the right is backed by observable architecture running in Tactiq and Evalo right now.</p>
+          <p class="cap-aside-copy">Instead of abstract claims, every capability on the right is backed by observable architecture running in Tactiq and CampusBento right now.</p>
           <div class="cap-stats-grid">
             {stats_html}
           </div>
@@ -245,7 +255,7 @@ pub fn render_home(studio: &StudioProfile) -> String {
         <div class="engagement-cta" data-reveal="card">
           <div class="engagement-cta-copy">
             <p class="mono engagement-cta-eyebrow">NEXT STEP</p>
-            <h3>Have a workflow or multi-tenant platform to build?</h3>
+            <h3>Need a custom web application, business system, or integration?</h3>
             <p>Share a short project brief or copy our direct email to start a scoped technical conversation.</p>
           </div>
           <button class="btn btn-cobalt" type="button" data-open-drawer>Start a Conversation</button>
@@ -255,10 +265,13 @@ pub fn render_home(studio: &StudioProfile) -> String {
 
     <section class="closing-band">
       <div class="container">
-        <div class="closing-head" data-reveal>
-          <p class="hero-eyebrow mono">DIRECT VERIFICATION</p>
-          <h2>Evaluate the live software firsthand.</h2>
-          <p class="closing-lead">Both flagship products are publicly accessible without scheduling a call. Launch either platform or review the full engineering case studies below.</p>
+        <div class="closing-top" data-reveal>
+          <div class="closing-head">
+            <p class="hero-eyebrow mono">DIRECT VERIFICATION</p>
+            <h2>Evaluate our live work—or tell us what you need built.</h2>
+            <p class="closing-lead">Both flagship platforms are publicly accessible without scheduling a call. Inspect either system below or send a project brief directly.</p>
+          </div>
+          <button class="btn btn-cobalt" type="button" data-open-drawer>Start a Conversation <span aria-hidden="true">→</span></button>
         </div>
         <div class="launch-grid">
           {closing_cards}
@@ -266,6 +279,9 @@ pub fn render_home(studio: &StudioProfile) -> String {
       </div>
     </section>
 "##,
+        hero_eyebrow = escape(studio.eyebrow),
+        hero_headline = escape(studio.headline),
+        hero_subheadline = escape(studio.subheadline),
         hero_systems = hero_systems,
         plates_html = plates_html,
         stats_html = stats_html,
@@ -539,18 +555,18 @@ fn render_tactiq_visual(product: &ProductCaseStudy) -> String {
     )
 }
 
-/// Bespoke browser-framed visual mockup for Evalo (clean light institutional UI).
+/// Bespoke browser-framed visual mockup for CampusBento (clean light institutional UI).
 fn render_evalo_visual(product: &ProductCaseStudy) -> String {
     format!(
         r#"
-        <div class="browser-frame browser-frame--light" data-tab-group="evalo" data-reveal="stage">
+        <div class="browser-frame browser-frame--light" data-tab-group="campusbento" data-reveal="stage">
           <div class="bf-chrome bf-chrome--light">
             <div class="bf-bar bf-bar--light">
               <span class="bf-dots bf-dots--light" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="bf-url bf-url--light mono">{host}</span>
               <span class="bf-badge bf-badge--light mono">WHITE-LABEL</span>
             </div>
-            <div class="bf-tabs bf-tabs--light" role="tablist" aria-label="Evalo showcase views">
+            <div class="bf-tabs bf-tabs--light" role="tablist" aria-label="CampusBento showcase views">
               <button class="bf-tab is-active" type="button" role="tab" id="ev-btn-omr" aria-selected="true" aria-controls="ev-panel-omr" data-tab-target="ev-panel-omr">OMR Scanner</button>
               <button class="bf-tab" type="button" role="tab" id="ev-btn-proctor" aria-selected="false" aria-controls="ev-panel-proctor" data-tab-target="ev-panel-proctor">Live Proctor</button>
               <button class="bf-tab" type="button" role="tab" id="ev-btn-exam" aria-selected="false" aria-controls="ev-panel-exam" data-tab-target="ev-panel-exam">Exam &amp; Keys</button>

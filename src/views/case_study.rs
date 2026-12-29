@@ -212,15 +212,26 @@ pub fn render_case_study(
     </section>
 
     <section class="section section--white sibling-band">
-      <div class="container sibling-card" data-reveal="card">
-        <div>
-          <p class="eyebrow">NEXT CASE STUDY</p>
-          <h2>{sib_name}</h2>
-          <p class="section-lead">{sib_cat} — {sib_summary}</p>
+      <div class="container">
+        <div class="engagement-cta case-cta" data-reveal="card">
+          <div class="engagement-cta-copy">
+            <p class="mono engagement-cta-eyebrow">CUSTOM BUILD</p>
+            <h3>Need a system like {name} built for your organization?</h3>
+            <p>Tell us about your workflow, users, or existing tools and we’ll scope a practical architecture.</p>
+          </div>
+          <button class="btn btn-cobalt" type="button" data-open-drawer>Start a Conversation <span aria-hidden="true">→</span></button>
         </div>
-        <div class="btn-row">
-          <a class="btn btn-cobalt" href="/work/{sib_slug}">Read {sib_name} Case Study <span aria-hidden="true">→</span></a>
-          <a class="btn btn-secondary" href="{sib_url}" target="_blank" rel="noopener noreferrer">Open Live <span aria-hidden="true">↗</span></a>
+
+        <div class="sibling-card" data-reveal="card">
+          <div>
+            <p class="eyebrow">NEXT CASE STUDY</p>
+            <h2>{sib_name}</h2>
+            <p class="section-lead">{sib_cat} — {sib_summary}</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-cobalt" href="/work/{sib_slug}">Read {sib_name} Case Study <span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="{sib_url}" target="_blank" rel="noopener noreferrer">Open Live <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
     </section>

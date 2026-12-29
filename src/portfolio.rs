@@ -141,13 +141,13 @@ pub struct DeliveryPhase {
 /// Central studio & product dossier. Update branding, products, or links here.
 pub fn load_portfolio() -> StudioProfile {
     StudioProfile {
-        name: "Our Software Studio",
-        contact_email: "inquiries@oursoftwarestudio.dev",
-        eyebrow: "PRODUCT ENGINEERING · MULTI-TENANT SAAS",
-        headline: "Production software built to replace operational spreadsheets.",
-        subheadline: "We architect, design, and ship multi-tenant web platforms where teams run revenue, delivery, assessment, and reporting in one reliable system. Below are two live systems you can inspect directly.",
-        description: "Product-led B2B software engineering portfolio showcasing Tactiq (unified CRM, Finance & Projects OS) and Evalo (white-label OMR & proctored assessment SaaS).",
-        footer_note: "Product-led portfolio served natively by Rust & Axum. Every product claim links directly to a live public deployment.",
+        name: "Miterline Systems",
+        contact_email: "inquiries@miterlinesystems.com",
+        eyebrow: "CUSTOM BUSINESS SOFTWARE · WEB APPLICATIONS · INTERNAL SYSTEMS",
+        headline: "Custom Software Built for How Your Business Runs.",
+        subheadline: "Miterline Systems designs, engineers, and ships custom web applications, internal operational systems, and integrations tailored to your exact workflow. Below are two live production systems we engineered end to end.",
+        description: "Miterline Systems — Custom business software, internal operational platforms, and white-label web applications. Makers of Tactiq and CampusBento.",
+        footer_note: "Miterline Systems — custom software engineering powered by Rust & Axum. Every showcase links directly to a live production deployment.",
         proof_stats: vec![
             ProofStat {
                 value: "2",
@@ -170,13 +170,13 @@ pub fn load_portfolio() -> StudioProfile {
                 detail: "Native PHP (₱) & multi-currency, GMT+8, and 11-digit School IDs.",
             },
         ],
-        products: vec![build_tactiq(), build_evalo()],
+        products: vec![build_tactiq(), build_campusbento()],
         capabilities: vec![
             CapabilityPillar {
                 index: "01",
                 title: "Multi-Tenant & White-Label Architecture",
                 business_value: "Onboard new organizations, departments, or client workspaces onto one codebase while keeping every tenant's data, branding, and URLs strictly isolated.",
-                evidence: "Tactiq isolates teams under /<workspace-slug>/crm|finance|projects namespaces with unlimited workspaces per account. Evalo provisions white-label school portals under /p/[slug] and custom subdomains with per-tenant logos and ID prefixes.",
+                evidence: "Tactiq isolates teams under /<workspace-slug>/crm|finance|projects namespaces with unlimited workspaces per account. CampusBento provisions white-label school portals under /p/[slug] and custom subdomains with per-tenant logos and ID prefixes.",
                 proof_links: vec![
                     LinkRef {
                         label: "Inspect Tactiq",
@@ -184,8 +184,8 @@ pub fn load_portfolio() -> StudioProfile {
                         note: "Workspace isolation",
                     },
                     LinkRef {
-                        label: "Inspect Evalo",
-                        url: "/work/evalo",
+                        label: "Inspect CampusBento",
+                        url: "/work/campusbento",
                         note: "White-label portals",
                     },
                 ],
@@ -194,7 +194,7 @@ pub fn load_portfolio() -> StudioProfile {
                 index: "02",
                 title: "Workflow Automation & Data Integrity",
                 business_value: "Eliminate duplicate entries, missed hand-offs, and tampered records by enforcing state transitions and calculations on the server.",
-                evidence: "Tactiq uses idempotent deal-won:<dealId> automation keys so reopening and reclosing a deal never creates duplicate projects or invoices. Evalo scrambles quiz choices dynamically while computing authoritative scores strictly server-side.",
+                evidence: "Tactiq uses idempotent deal-won:<dealId> automation keys so reopening and reclosing a deal never creates duplicate projects or invoices. CampusBento scrambles quiz choices dynamically while computing authoritative scores strictly server-side.",
                 proof_links: vec![
                     LinkRef {
                         label: "Tactiq Docs",
@@ -202,8 +202,8 @@ pub fn load_portfolio() -> StudioProfile {
                         note: "External public docs",
                     },
                     LinkRef {
-                        label: "Evalo Demo",
-                        url: "https://evalo-ph.pages.dev/platform#demo",
+                        label: "CampusBento Demo",
+                        url: "https://campus-bento.pages.dev/platform#demo",
                         note: "External interactive preview",
                     },
                 ],
@@ -212,11 +212,11 @@ pub fn load_portfolio() -> StudioProfile {
                 index: "03",
                 title: "High-Trust Operational Interfaces",
                 business_value: "Staff adopt software faster when complex daily work—scanning sheets, proctoring rooms, triaging deals, approving timesheets—feels fast, calm, and legible.",
-                evidence: "Evalo pairs live camera OMR scanning (< 2.0s per sheet with 1-click overrides) with real-time proctor telemetry and fullscreen focus-exit locks. Tactiq pairs ⌘K global cross-app search with Kanban, Gantt timelines, and keyboard-accessible previews.",
+                evidence: "CampusBento pairs live camera OMR scanning (< 2.0s per sheet with 1-click overrides) with real-time proctor telemetry and fullscreen focus-exit locks. Tactiq pairs ⌘K global cross-app search with Kanban, Gantt timelines, and keyboard-accessible previews.",
                 proof_links: vec![
                     LinkRef {
-                        label: "Evalo Live Platform",
-                        url: "https://evalo-ph.pages.dev/platform",
+                        label: "CampusBento Live Platform",
+                        url: "https://campus-bento.pages.dev/platform",
                         note: "External",
                     },
                 ],
@@ -225,7 +225,7 @@ pub fn load_portfolio() -> StudioProfile {
                 index: "04",
                 title: "Built for Philippine & Regional Reality",
                 business_value: "Software fails in practice when it ignores local identifiers, currencies, academic calendars, or spreadsheet export habits.",
-                evidence: "Tactiq defaults to PHP (₱) and Asia/Manila (GMT+8) alongside USD, EUR, GBP, and SGD with CSV migration from Excel, Trello, or Jira. Evalo supports 11-digit Student IDs, Philippine academic quiz workflows, and A–Z surname-sorted .xlsx gradebooks.",
+                evidence: "Tactiq defaults to PHP (₱) and Asia/Manila (GMT+8) alongside USD, EUR, GBP, and SGD with CSV migration from Excel, Trello, or Jira. CampusBento supports 11-digit Student IDs, Philippine academic quiz workflows, and A–Z surname-sorted .xlsx gradebooks.",
                 proof_links: vec![
                     LinkRef {
                         label: "Tactiq Live App",
@@ -233,8 +233,8 @@ pub fn load_portfolio() -> StudioProfile {
                         note: "External",
                     },
                     LinkRef {
-                        label: "Evalo Case Study",
-                        url: "/work/evalo",
+                        label: "CampusBento Case Study",
+                        url: "/work/campusbento",
                         note: "Internal",
                     },
                 ],
@@ -643,14 +643,14 @@ fn build_tactiq() -> ProductCaseStudy {
     }
 }
 
-fn build_evalo() -> ProductCaseStudy {
+fn build_campusbento() -> ProductCaseStudy {
     ProductCaseStudy {
         index: "02",
-        slug: "evalo",
-        name: "Evalo",
+        slug: "campusbento",
+        name: "CampusBento",
         category: "White-Label Assessment SaaS · EdTech",
         status: "LIVE IN PRODUCTION",
-        tagline: "Evaluation · Verification · Assessment · Learning · Oversight",
+        tagline: "All-in-One Classroom Assessment & Study Portal",
         summary: "A multi-tenant, white-label classroom assessment and student review portal unifying under-2-second paper OMR bubble-sheet scanning, fullscreen proctored online exam lobbies, server-verified answer keys, Study Studio flashcards, and A–Z Excel gradebooks.",
         deployment: "Cloudflare Pages · Next.js App Router (Turbopack) · Tailwind CSS v4",
         stack: vec![
@@ -666,12 +666,12 @@ fn build_evalo() -> ProductCaseStudy {
         ],
         primary_link: LinkRef {
             label: "Open Live Platform",
-            url: "https://evalo-ph.pages.dev/platform",
-            note: "evalo-ph.pages.dev/platform",
+            url: "https://campus-bento.pages.dev/platform",
+            note: "campus-bento.pages.dev/platform",
         },
         secondary_link: LinkRef {
             label: "Try Interactive Demo",
-            url: "https://evalo-ph.pages.dev/platform#demo",
+            url: "https://campus-bento.pages.dev/platform#demo",
             note: "No login required",
         },
         bottleneck_title: "Frequent quizzes create grading burnout and exam integrity risk.",
@@ -681,7 +681,7 @@ fn build_evalo() -> ProductCaseStudy {
         ],
         system_title: "Hybrid paper-and-online assessment under each school's own brand.",
         system_design: vec![
-            "Evalo gives every school a white-label portal (/p/[slug] or custom subdomain) with its own logo, portal name, and 11-digit ID prefix.",
+            "CampusBento gives every school a white-label portal (/p/[slug] or custom subdomain) with its own logo, portal name, and 11-digit ID prefix.",
             "Instructors grade printed sheets via camera or batch photo OMR in under 2 seconds with 1-click overrides, run locked fullscreen online exams with focus-exit strike telemetry, and export alphabetically sorted .xlsx gradebooks in one click.",
         ],
         target_segments: vec![
@@ -771,7 +771,7 @@ fn build_evalo() -> ProductCaseStudy {
                 label: "Proctor Monitor",
                 eyebrow: "PREVIEW DATA · SECTION: CS-201",
                 heading: "Pre-Final Long Quiz · Live Lobby Monitor",
-                caption: "Sample roster telemetry directly mirroring Evalo's public /platform#demo monitor.",
+                caption: "Sample roster telemetry directly mirroring CampusBento's public /platform#demo monitor.",
                 metrics: vec![
                     TabMetric {
                         label: "Present",

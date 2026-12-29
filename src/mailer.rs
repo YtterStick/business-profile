@@ -2,8 +2,8 @@ use crate::views::html::escape;
 use serde_json::json;
 use std::env;
 
-const DEFAULT_TO_EMAIL: &str = "inquiries@oursoftwarestudio.dev";
-const DEFAULT_FROM_EMAIL: &str = "Our Software Studio <inquiries@oursoftwarestudio.dev>";
+const DEFAULT_TO_EMAIL: &str = "inquiries@miterlinesystems.com";
+const DEFAULT_FROM_EMAIL: &str = "Miterline Systems <inquiries@miterlinesystems.com>";
 const DEFAULT_RESEND_URL: &str = "https://api.resend.com/emails";
 const DEFAULT_POSTMARK_URL: &str = "https://api.postmarkapp.com/email";
 
@@ -44,7 +44,7 @@ pub fn format_inquiry_email(
 ) -> FormattedInquiryEmail {
     let subject = format!("[Inquiry · {}] {}", track, name);
     let text_body = format!(
-        "New project brief received via Our Software Studio\n\n\
+        "New project brief received via Miterline Systems\n\n\
          Name: {name}\n\
          Work Email: {email}\n\
          Engagement Track: {track}\n\n\

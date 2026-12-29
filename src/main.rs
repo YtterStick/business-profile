@@ -4,7 +4,7 @@ mod views;
 
 use axum::{
     http::{header, HeaderMap, HeaderValue, StatusCode},
-    response::{Html, IntoResponse, Response},
+    response::{Html, IntoResponse, Redirect, Response},
     routing::{get, post},
     Json, Router,
 };
@@ -28,7 +28,8 @@ pub fn app() -> Router {
     Router::new()
         .route("/", get(home_handler))
         .route("/work/tactiq", get(tactiq_handler))
-        .route("/work/evalo", get(evalo_handler))
+        .route("/work/campusbento", get(campusbento_handler))
+        .route("/work/evalo", get(evalo_redirect_handler))
         .route(
             "/api/portfolio",
             get(api_portfolio_handler).options(cors_preflight_handler),
@@ -100,8 +101,12 @@ async fn tactiq_handler() -> Response {
     render_case_study_route("tactiq")
 }
 
-async fn evalo_handler() -> Response {
-    render_case_study_route("evalo")
+async fn campusbento_handler() -> Response {
+    render_case_study_route("campusbento")
+}
+
+async fn evalo_redirect_handler() -> Redirect {
+    Redirect::permanent("/work/campusbento")
 }
 
 fn render_case_study_route(slug: &str) -> Response {
@@ -258,21 +263,21 @@ async fn not_found_handler() -> Response {
 pub fn export_static(out_dir: &Path) -> std::io::Result<()> {
     let studio = load_portfolio();
     let tactiq = &studio.products[0];
-    let evalo = &studio.products[1];
+    let campusbento = &studio.products[1];
 
     fs::create_dir_all(out_dir.join("work/tactiq"))?;
-    fs::create_dir_all(out_dir.join("work/evalo"))?;
+    fs::create_dir_all(out_dir.join("work/campusbento"))?;
     fs::create_dir_all(out_dir.join("assets"))?;
     fs::create_dir_all(out_dir.join("api"))?;
 
     fs::write(out_dir.join("index.html"), views::home::render_home(&studio))?;
     fs::write(
         out_dir.join("work/tactiq/index.html"),
-        views::case_study::render_case_study(&studio, tactiq, evalo),
+        views::case_study::render_case_study(&studio, tactiq, campusbento),
     )?;
     fs::write(
-        out_dir.join("work/evalo/index.html"),
-        views::case_study::render_case_study(&studio, evalo, tactiq),
+        out_dir.join("work/campusbento/index.html"),
+        views::case_study::render_case_study(&studio, campusbento, tactiq),
     )?;
     fs::write(
         out_dir.join("404.html"),
@@ -283,7 +288,7 @@ pub fn export_static(out_dir: &Path) -> std::io::Result<()> {
     fs::write(out_dir.join("assets/app.js"), APP_JS)?;
     fs::write(
         out_dir.join("_redirects"),
-        "/api/portfolio /api/portfolio.json 200\n",
+        "/api/portfolio /api/portfolio.json 200\n/work/evalo /work/campusbento 301\n",
     )?;
     fs::write(
         out_dir.join("_headers"),
@@ -335,7 +340,7 @@ async fn main() {
         .await
         .expect("failed to bind TCP listener");
 
-    println!("Our Software Studio portfolio listening on http://{addr}");
+    println!("Miterline Systems portfolio listening on http://{addr}");
     axum::serve(listener, app())
         .with_graceful_shutdown(shutdown_signal())
         .await
@@ -371,7 +376,7 @@ mod tests {
         let (status, ct, body) = get_response("/").await;
         assert_eq!(status, StatusCode::OK);
         assert!(ct.contains("text/html"));
-        assert!(body.contains("Our Software Studio"));
+        assert!(body.contains("Miterline Systems"));
         assert!(body.contains("Start a Conversation"));
         assert!(body.contains("id=\"contact-drawer\""));
         assert!(body.contains("data-copy-email="));
@@ -380,6 +385,7 @@ mod tests {
         assert!(body.contains("Four engagement models"));
         assert!(body.contains("TRACK 04"));
         assert!(body.contains("Custom Software &amp; System Integration"));
+        assert!(body.contains("Inquire About Track 04"));
         assert!(body.contains("id=\"inquiry-confirmation\""));
         assert!(body.contains("Send Another Brief"));
         assert!(body.contains("0 CONSOLE ERRORS"));
@@ -388,9 +394,9 @@ mod tests {
         assert!(body.contains("11-digit Student ID + A–Z .xlsx exports"));
         assert!(body.contains("https://tactiq-web.onrender.com/"));
         assert!(body.contains("https://tactiq-web.onrender.com/docs"));
-        assert!(body.contains("https://evalo-ph.pages.dev/platform"));
-        assert!(body.contains("https://evalo-ph.pages.dev/platform#demo"));
-        // Verify simplified header nav omits redundant Tactiq/Evalo links
+        assert!(body.contains("https://campus-bento.pages.dev/platform"));
+        assert!(body.contains("https://campus-bento.pages.dev/platform#demo"));
+        // Verify simplified header nav omits redundant product links
         let nav_start = body.find("<nav class=\"site-nav\"").unwrap();
         let nav_end = body[nav_start..].find("</nav>").unwrap() + nav_start;
         let nav_slice = &body[nav_start..nav_end];
@@ -398,10 +404,11 @@ mod tests {
         assert!(nav_slice.contains(">Capabilities<"));
         assert!(nav_slice.contains(">Approach<"));
         assert!(!nav_slice.contains(">Tactiq<"));
-        assert!(!nav_slice.contains(">Evalo<"));
-        // Guard against linking bare root tenant gateway for Evalo
-        assert!(!body.contains("href=\"https://evalo-ph.pages.dev/\""));
-        assert!(!body.contains("href=\"https://evalo-ph.pages.dev\""));
+        assert!(!nav_slice.contains(">CampusBento<"));
+        // Guard against linking bare root tenant gateway for CampusBento
+        assert!(!body.contains("href=\"https://campus-bento.pages.dev/\""));
+        assert!(!body.contains("href=\"https://campus-bento.pages.dev\""));
+        assert!(!body.contains("evalo-ph.pages.dev"));
         // Guard against placeholder contact details
         assert!(!body.contains("example.com"));
         assert!(!body.contains("mailto:"));
@@ -473,13 +480,16 @@ mod tests {
         let (status, _, tactiq_body) = get_response("/work/tactiq").await;
         assert_eq!(status, StatusCode::OK);
         assert!(tactiq_body.contains("deal-won:&lt;dealId&gt;"));
-        assert!(tactiq_body.contains("/work/evalo"));
+        assert!(tactiq_body.contains("/work/campusbento"));
 
-        let (status, _, evalo_body) = get_response("/work/evalo").await;
+        let (status, _, cb_body) = get_response("/work/campusbento").await;
         assert_eq!(status, StatusCode::OK);
-        assert!(evalo_body.contains("OMR Bubble Scanner"));
-        assert!(evalo_body.contains("11-digit"));
-        assert!(evalo_body.contains("/work/tactiq"));
+        assert!(cb_body.contains("OMR Bubble Scanner"));
+        assert!(cb_body.contains("11-digit"));
+        assert!(cb_body.contains("/work/tactiq"));
+
+        let (status, _, _) = get_response("/work/evalo").await;
+        assert_eq!(status, StatusCode::PERMANENT_REDIRECT);
 
         let (status, css_ct, css_body) = get_response("/assets/styles.css").await;
         assert_eq!(status, StatusCode::OK);
@@ -529,15 +539,15 @@ mod tests {
             "alex@firm.ph",
             "Custom Software & System Integration",
             "Need <script> & API integration",
-            "inquiries@oursoftwarestudio.dev",
-            "Our Software Studio <inquiries@oursoftwarestudio.dev>",
+            "inquiries@miterlinesystems.com",
+            "Miterline Systems <inquiries@miterlinesystems.com>",
         );
         assert_eq!(
             formatted.subject,
             "[Inquiry · Custom Software & System Integration] Alex Cruz"
         );
         assert_eq!(formatted.reply_to, "alex@firm.ph");
-        assert_eq!(formatted.to, "inquiries@oursoftwarestudio.dev");
+        assert_eq!(formatted.to, "inquiries@miterlinesystems.com");
         assert!(formatted.text_body.contains("Engagement Track: Custom Software & System Integration"));
         assert!(formatted.html_body.contains("&lt;script&gt; &amp; API integration"));
         assert!(!formatted.html_body.contains("<script>"));
@@ -552,7 +562,7 @@ mod tests {
         for rel in [
             "index.html",
             "work/tactiq/index.html",
-            "work/evalo/index.html",
+            "work/campusbento/index.html",
             "404.html",
             "favicon.ico",
             "assets/styles.css",
