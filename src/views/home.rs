@@ -225,7 +225,7 @@ pub fn render_home(studio: &StudioProfile) -> String {
         <div class="section-head" data-reveal>
           <p class="eyebrow">HOW WE WORK</p>
           <h2>Built for teams replacing fragile operational workflows.</h2>
-          <p class="section-lead">Three engagement models covering new SaaS products, internal operations consolidation, and white-label partner portals.</p>
+          <p class="section-lead">Four engagement models covering new SaaS products, internal operations consolidation, white-label partner portals, and custom software or integrations.</p>
         </div>
 
         <div class="track-grid">

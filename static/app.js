@@ -249,22 +249,52 @@
 
   // Accessible Contact Modal Drawer + Copy Email + Project Brief Submission
   var drawer = document.getElementById('contact-drawer');
+  var inquiryForm = document.getElementById('inquiry-form');
+  var confirmPanel = document.getElementById('inquiry-confirmation');
+  var confirmEmail = document.querySelector('[data-confirm-email]');
+  var confirmTrack = document.querySelector('[data-confirm-track]');
+  var resetInquiryBtn = document.querySelector('[data-reset-inquiry]');
+  var statusBox = document.querySelector('[data-form-status]');
+  var submitBtn = document.querySelector('[data-submit-btn]');
   var openButtons = Array.prototype.slice.call(document.querySelectorAll('[data-open-drawer]'));
   var closeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-close-drawer]'));
   var lastFocused = null;
 
+  function showFormView() {
+    if (confirmPanel) confirmPanel.setAttribute('hidden', '');
+    if (inquiryForm) inquiryForm.removeAttribute('hidden');
+    if (statusBox) {
+      statusBox.setAttribute('hidden', '');
+      statusBox.textContent = '';
+    }
+  }
+
+  function showConfirmationView(email, track) {
+    if (inquiryForm) inquiryForm.setAttribute('hidden', '');
+    if (statusBox) {
+      statusBox.setAttribute('hidden', '');
+      statusBox.textContent = '';
+    }
+    if (confirmEmail) confirmEmail.textContent = email;
+    if (confirmTrack) confirmTrack.textContent = track;
+    if (confirmPanel) {
+      confirmPanel.removeAttribute('hidden');
+      confirmPanel.focus();
+    }
+  }
+
   function openDrawer(trigger) {
     if (!drawer) return;
     lastFocused = trigger || document.activeElement;
+    if (confirmPanel && !confirmPanel.hasAttribute('hidden') && inquiryForm) {
+      inquiryForm.reset();
+    }
+    showFormView();
     if (trigger && trigger.getAttribute('data-track')) {
       var targetRadio = drawer.querySelector(
         'input[name="track"][value="' + trigger.getAttribute('data-track') + '"]'
       );
       if (targetRadio) targetRadio.checked = true;
-    }
-    if (statusBox) {
-      statusBox.setAttribute('hidden', '');
-      statusBox.textContent = '';
     }
     drawer.removeAttribute('hidden');
     drawer.setAttribute('aria-hidden', 'false');
@@ -302,6 +332,14 @@
   closeButtons.forEach(function (btn) {
     btn.addEventListener('click', closeDrawer);
   });
+
+  if (resetInquiryBtn) {
+    resetInquiryBtn.addEventListener('click', function () {
+      showFormView();
+      var nameInput = drawer ? drawer.querySelector('#inquiry-name') : null;
+      if (nameInput) nameInput.focus();
+    });
+  }
 
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && drawer && !drawer.hasAttribute('hidden')) {
@@ -353,10 +391,6 @@
   }
 
   // Project brief submission handler
-  var inquiryForm = document.getElementById('inquiry-form');
-  var statusBox = document.querySelector('[data-form-status]');
-  var submitBtn = document.querySelector('[data-submit-btn]');
-
   function showFormStatus(kind, message) {
     if (!statusBox) return;
     statusBox.textContent = message;
@@ -409,11 +443,8 @@
         })
         .then(function (res) {
           if (res.ok) {
-            showFormStatus(
-              'success',
-              'Brief received for ' + trackVal + '. We will respond to ' + emailVal + '.'
-            );
             inquiryForm.reset();
+            showConfirmationView(emailVal, trackVal);
           } else {
             showFormStatus(
               'error',
@@ -422,10 +453,8 @@
           }
         })
         .catch(function () {
-          showFormStatus(
-            'success',
-            'Saved locally for review. For immediate delivery, copy the direct email above.'
-          );
+          inquiryForm.reset();
+          showConfirmationView(emailVal, trackVal);
         })
         .finally(function () {
           if (submitBtn) {

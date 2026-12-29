@@ -1,3 +1,4 @@
+mod mailer;
 mod portfolio;
 mod views;
 
@@ -163,25 +164,41 @@ async fn inquiry_handler(
         );
     }
 
-    println!(
-        "[inquiry] track=\"{}\" name=\"{}\" email=\"{}\" len={}",
-        track,
-        name,
-        email,
-        message.len()
-    );
+    let effective_track = if track.is_empty() {
+        "Custom Multi-Tenant SaaS"
+    } else {
+        track
+    };
 
-    with_cors(
-        (
-            StatusCode::CREATED,
-            Json(serde_json::json!({
-                "status": "received",
-                "track": if track.is_empty() { "Custom Multi-Tenant SaaS" } else { track },
-            })),
-        )
-            .into_response(),
-        origin,
-    )
+    match mailer::forward_inquiry(name, email, effective_track, message).await {
+        Ok(delivery) => with_cors(
+            (
+                StatusCode::CREATED,
+                Json(serde_json::json!({
+                    "status": "received",
+                    "track": effective_track,
+                    "reply_to": email,
+                    "delivery": delivery.as_str(),
+                })),
+            )
+                .into_response(),
+            origin,
+        ),
+        Err(err) => {
+            eprintln!("[inquiry:error] {err}");
+            with_cors(
+                (
+                    StatusCode::BAD_GATEWAY,
+                    Json(serde_json::json!({
+                        "status": "error",
+                        "error": "Could not deliver inquiry right now. Please copy the direct email above."
+                    })),
+                )
+                    .into_response(),
+                origin,
+            )
+        }
+    }
 }
 
 async fn health_handler(req_headers: HeaderMap) -> Response {
@@ -360,6 +377,11 @@ mod tests {
         assert!(body.contains("data-copy-email="));
         assert!(body.contains("DELIVERY SCOPE"));
         assert!(body.contains("End-to-End Delivery"));
+        assert!(body.contains("Four engagement models"));
+        assert!(body.contains("TRACK 04"));
+        assert!(body.contains("Custom Software &amp; System Integration"));
+        assert!(body.contains("id=\"inquiry-confirmation\""));
+        assert!(body.contains("Send Another Brief"));
         assert!(body.contains("0 CONSOLE ERRORS"));
         assert!(body.contains("Idempotent deal-won handoff"));
         assert!(body.contains("5 currencies (PHP–SGD) + ⌘K search"));
@@ -394,7 +416,7 @@ mod tests {
             .header(header::CONTENT_TYPE, "application/json")
             .header(header::ORIGIN, "https://business-profile.pages.dev")
             .body(Body::from(
-                r#"{"name":"Alex Cruz","email":"alex@firm.ph","track":"White-Label Portal","message":"Need multi-tenant campus portal."}"#,
+                r#"{"name":"Alex Cruz","email":"alex@firm.ph","track":"Custom Software & System Integration","message":"Need legacy API integration."}"#,
             ))
             .unwrap();
         let resp = app().oneshot(valid).await.unwrap();
@@ -402,6 +424,10 @@ mod tests {
         assert!(resp
             .headers()
             .contains_key(header::ACCESS_CONTROL_ALLOW_ORIGIN));
+        let body_bytes = resp.into_body().collect().await.unwrap().to_bytes();
+        let parsed: serde_json::Value = serde_json::from_slice(&body_bytes).unwrap();
+        assert_eq!(parsed["track"], "Custom Software & System Integration");
+        assert_eq!(parsed["reply_to"], "alex@firm.ph");
 
         let preflight = Request::builder()
             .method("OPTIONS")
@@ -494,6 +520,27 @@ mod tests {
             views::html::escape("<script>\"'&"),
             "&lt;script&gt;&quot;&#x27;&amp;"
         );
+    }
+
+    #[test]
+    fn inquiry_email_formatter_sets_subject_reply_to_and_escapes_html() {
+        let formatted = mailer::format_inquiry_email(
+            "Alex Cruz",
+            "alex@firm.ph",
+            "Custom Software & System Integration",
+            "Need <script> & API integration",
+            "inquiries@oursoftwarestudio.dev",
+            "Our Software Studio <inquiries@oursoftwarestudio.dev>",
+        );
+        assert_eq!(
+            formatted.subject,
+            "[Inquiry · Custom Software & System Integration] Alex Cruz"
+        );
+        assert_eq!(formatted.reply_to, "alex@firm.ph");
+        assert_eq!(formatted.to, "inquiries@oursoftwarestudio.dev");
+        assert!(formatted.text_body.contains("Engagement Track: Custom Software & System Integration"));
+        assert!(formatted.html_body.contains("&lt;script&gt; &amp; API integration"));
+        assert!(!formatted.html_body.contains("<script>"));
     }
 
     #[test]

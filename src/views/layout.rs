@@ -186,6 +186,13 @@ pub fn render_page(
                   <span class="track-option-sub">Branded multi-tenant partner or campus app</span>
                 </span>
               </label>
+              <label class="track-option">
+                <input type="radio" name="track" value="Custom Software &amp; System Integration">
+                <span class="track-option-box">
+                  <span class="track-option-title">Custom Software &amp; System Integration</span>
+                  <span class="track-option-sub">Bespoke web apps, feature additions, or existing systems</span>
+                </span>
+              </label>
             </div>
           </fieldset>
 
@@ -208,6 +215,22 @@ pub fn render_page(
 
           <button class="btn btn-cobalt drawer-submit" type="submit" data-submit-btn>Send Project Brief</button>
         </form>
+
+        <div class="drawer-confirmation" id="inquiry-confirmation" role="status" aria-live="polite" tabindex="-1" hidden>
+          <div class="confirm-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <p class="eyebrow confirm-eyebrow">INQUIRY RECEIVED</p>
+          <h3 class="confirm-title">Project brief submitted.</h3>
+          <p class="confirm-msg">Brief received — we’ll reply to <strong data-confirm-email></strong> within 24 hours.</p>
+          <p class="confirm-meta mono">TRACK · <span data-confirm-track></span></p>
+          <div class="confirm-actions">
+            <button class="btn btn-secondary" type="button" data-reset-inquiry>Send Another Brief</button>
+            <button class="btn btn-cobalt" type="button" data-close-drawer>Close</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>

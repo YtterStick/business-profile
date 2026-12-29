@@ -68,3 +68,7 @@ The export includes `404.html`, `favicon.ico`, `_redirects` (`/api/portfolio` �
 - `HOST` — Bind address (default `127.0.0.1`, or `0.0.0.0` when `PORT` is set)
 - `API_BASE_URL` — Optional backend origin injected into `<meta name="api-base">` during static export
 - `ALLOWED_ORIGINS` — Comma-separated CORS allowlist (default `*`)
+- `INQUIRY_TO_EMAIL` — Destination inbox for forwarded project briefs (default `inquiries@oursoftwarestudio.dev`)
+- `INQUIRY_FROM_EMAIL` — Sender identity for forwarded emails (default `Our Software Studio <inquiries@oursoftwarestudio.dev>`)
+- `RESEND_API_KEY` — Enables single-inbox email forwarding via Resend (`https://api.resend.com/emails`)
+- `POSTMARK_SERVER_TOKEN` — Alternative email forwarding via Postmark (`https://api.postmarkapp.com/email`) when `RESEND_API_KEY` is unset
