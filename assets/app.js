@@ -453,8 +453,10 @@
           }
         })
         .catch(function () {
-          inquiryForm.reset();
-          showConfirmationView(emailVal, trackVal);
+          showFormStatus(
+            'error',
+            'Could not reach the server right now. Please try again or copy the direct email above.'
+          );
         })
         .finally(function () {
           if (submitBtn) {
